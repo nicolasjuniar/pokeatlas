@@ -1,0 +1,704 @@
+[
+  {
+    "id": "37539",
+    "kind": "guides",
+    "title": "Guide and Walkthrough",
+    "author": "dmon2",
+    "meta": "v0.42 · 508KB · 2006",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/37539",
+    "file": "faq-37539.txt"
+  },
+  {
+    "id": "46560",
+    "kind": "guides",
+    "title": "Guide and Walkthrough",
+    "author": "iamhungry",
+    "meta": "v1.2 · 483KB · 2007",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/46560",
+    "file": "faq-46560.txt"
+  },
+  {
+    "id": "63204",
+    "kind": "guides",
+    "title": "Guide and Walkthrough",
+    "author": "KeyBlade999",
+    "meta": "v2.00 · 740KB · 2012",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/63204",
+    "file": "faq-63204.txt"
+  },
+  {
+    "id": "44694",
+    "kind": "guides",
+    "title": "Guide and Walkthrough",
+    "author": "peach_freak",
+    "meta": "v1.30 · 500KB · 2016",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/44694",
+    "file": "faq-44694.txt"
+  },
+  {
+    "id": "37740",
+    "kind": "guides",
+    "title": "Guide and Walkthrough",
+    "author": "ShinigamiMiroku",
+    "meta": "v1.5 · 135KB · 2009",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/37740",
+    "file": "faq-37740.txt"
+  },
+  {
+    "id": "48972",
+    "kind": "guides",
+    "title": "Guide and Walkthrough",
+    "author": "RammItDowwn",
+    "meta": "v4.1 · 396KB · 2007",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/48972",
+    "file": "faq-48972.txt"
+  },
+  {
+    "id": "35988",
+    "kind": "guides",
+    "title": "Guide and Walkthrough (Incomplete)",
+    "author": "kirbyroks",
+    "meta": "v0.5 · 250KB · 2005",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/35988",
+    "file": "faq-35988.txt"
+  },
+  {
+    "id": "32543",
+    "kind": "guides",
+    "title": "Guide and Walkthrough (Incomplete)",
+    "author": "Zenus1",
+    "meta": "v0.8 · 219KB · 2005",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/32543",
+    "file": "faq-32543.txt"
+  },
+  {
+    "id": "37205",
+    "kind": "guides",
+    "title": "Guide and Walkthrough (Incomplete)",
+    "author": "Grouchu",
+    "meta": "v0.03 · 206KB · 2005",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/37205",
+    "file": "faq-37205.txt"
+  },
+  {
+    "id": "37320",
+    "kind": "guides",
+    "title": "Guide and Walkthrough (Incomplete)",
+    "author": "WakkaX2",
+    "meta": "v2.1 · 192KB · 2005",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/37320",
+    "file": "faq-37320.txt"
+  },
+  {
+    "id": "34944",
+    "kind": "guides",
+    "title": "Abilities FAQ",
+    "author": "seanolan",
+    "meta": "v1.0 · 28KB · 2005",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/34944",
+    "file": "faq-34944.txt"
+  },
+  {
+    "id": "45831",
+    "kind": "guides",
+    "title": "Base Stats FAQ",
+    "author": "dchiuch",
+    "meta": "v1.12 · 29KB · 2007",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/45831",
+    "file": "faq-45831.txt"
+  },
+  {
+    "id": "37722",
+    "kind": "guides",
+    "title": "Battle Frontier Guide",
+    "author": "Ultima_Sabre",
+    "meta": "v0.9 · 47KB · 2005",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/37722",
+    "file": "faq-37722.txt"
+  },
+  {
+    "id": "45481",
+    "kind": "guides",
+    "title": "Battle Frontier Guide",
+    "author": "Chaet_legend",
+    "meta": "v0.9 · 67KB · 2007",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/45481",
+    "file": "faq-45481.txt"
+  },
+  {
+    "id": "38369",
+    "kind": "guides",
+    "title": "Berry FAQ",
+    "author": "verbalillusion",
+    "meta": "v0.991 · 38KB · 2006",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/38369",
+    "file": "faq-38369.txt"
+  },
+  {
+    "id": "53533",
+    "kind": "guides",
+    "title": "Breeding Chain FAQ",
+    "author": "Plombo_",
+    "meta": "v0.3 · 450KB · 2008",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/53533",
+    "file": "faq-53533.txt"
+  },
+  {
+    "id": "40538",
+    "kind": "guides",
+    "title": "Breeding/Training FAQ",
+    "author": "Wyrlwynd",
+    "meta": "v1.02 · 60KB · 2006",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/40538",
+    "file": "faq-40538.txt"
+  },
+  {
+    "id": "45253",
+    "kind": "guides",
+    "title": "Catch Rate FAQ",
+    "author": "dchiuch",
+    "meta": "v1.15 · 16KB · 2007",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/45253",
+    "file": "faq-45253.txt"
+  },
+  {
+    "id": "36012",
+    "kind": "guides",
+    "title": "Changes FAQ",
+    "author": "DonaldMick",
+    "meta": "v1.10 · 38KB · 2005",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/36012",
+    "file": "faq-36012.txt"
+  },
+  {
+    "id": "59258",
+    "kind": "guides",
+    "title": "Cloning Guide",
+    "author": "Marter",
+    "meta": "v1.01 · 14KB · 2010",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/59258",
+    "file": "faq-59258.txt"
+  },
+  {
+    "id": "22585",
+    "kind": "guides",
+    "title": "Contests & Berries FAQ",
+    "author": "Mew_Jadester & Azura_Stardust",
+    "meta": "v9.0 · 182KB · 2004",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/22585",
+    "file": "faq-22585.txt"
+  },
+  {
+    "id": "81548",
+    "kind": "guides",
+    "title": "Egg Move Fathers Guide",
+    "author": "1gnore",
+    "meta": "HTML · 351KB · 2025",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/81548",
+    "file": "faq-81548.txt"
+  },
+  {
+    "id": "48003",
+    "kind": "guides",
+    "title": "Egg Move Guide",
+    "author": "KoldofCaelin",
+    "meta": "v2 · 65KB · 2007",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/48003",
+    "file": "faq-48003.txt"
+  },
+  {
+    "id": "81483",
+    "kind": "guides",
+    "title": "Emerald Encounters Guide",
+    "author": "1gnore",
+    "meta": "HTML v1.31 · 79KB · 2024",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/81483",
+    "file": "faq-81483.txt"
+  },
+  {
+    "id": "43818",
+    "kind": "guides",
+    "title": "Game Mechanics FAQ",
+    "author": "Rain_Dance",
+    "meta": "v1.211 · 156KB · 2008",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/43818",
+    "file": "faq-43818.txt"
+  },
+  {
+    "id": "39455",
+    "kind": "guides",
+    "title": "Gym Leader Guide",
+    "author": "Expandy",
+    "meta": "46KB · 2005",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/39455",
+    "file": "faq-39455.txt"
+  },
+  {
+    "id": "36689",
+    "kind": "guides",
+    "title": "Item Guide",
+    "author": "daisytwisted",
+    "meta": "v0.92 · 47KB · 2005",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/36689",
+    "file": "faq-36689.txt"
+  },
+  {
+    "id": "53176",
+    "kind": "guides",
+    "title": "Itemfinder FAQ",
+    "author": "Liquefy",
+    "meta": "vC · 23KB · 2014",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/53176",
+    "file": "faq-53176.txt"
+  },
+  {
+    "id": "81525",
+    "kind": "guides",
+    "title": "Learnset Guide",
+    "author": "1gnore",
+    "meta": "HTML v1.1 · 305KB · 2024",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/81525",
+    "file": "faq-81525.txt"
+  },
+  {
+    "id": "63192",
+    "kind": "guides",
+    "title": "Legendary Catching Guide",
+    "author": "NitemareDragon",
+    "meta": "HTML v1.73 · 44KB · 2011",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/63192",
+    "file": "faq-63192.txt"
+  },
+  {
+    "id": "44825",
+    "kind": "guides",
+    "title": "Match Call FAQ",
+    "author": "tiakalla & ShadowsWrath0",
+    "meta": "v0.62 · 134KB · 2009",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/44825",
+    "file": "faq-44825.txt"
+  },
+  {
+    "id": "34236",
+    "kind": "guides",
+    "title": "Move List",
+    "author": "kirbyroks",
+    "meta": "v1.0 · 55KB · 2004",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/34236",
+    "file": "faq-34236.txt"
+  },
+  {
+    "id": "30755",
+    "kind": "guides",
+    "title": "Moveset Guide",
+    "author": "blueshirt32",
+    "meta": "v2.0 · 398KB · 2007",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/30755",
+    "file": "faq-30755.txt"
+  },
+  {
+    "id": "34914",
+    "kind": "guides",
+    "title": "Pickup List",
+    "author": "seanolan",
+    "meta": "v1.0 · 10KB · 2005",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/34914",
+    "file": "faq-34914.txt"
+  },
+  {
+    "id": "81484",
+    "kind": "guides",
+    "title": "Pokeblocks Guide",
+    "author": "1gnore",
+    "meta": "v1 · 22KB · 2024",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/81484",
+    "file": "faq-81484.txt"
+  },
+  {
+    "id": "49758",
+    "kind": "guides",
+    "title": "Pokedex",
+    "author": "slifer_2006",
+    "meta": "v1.5 · 221KB · 2007",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/49758",
+    "file": "faq-49758.txt"
+  },
+  {
+    "id": "81802",
+    "kind": "guides",
+    "title": "Pokemon Level-Up Stats Guide",
+    "author": "Princess_Eev",
+    "meta": "11044KB · 2025",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/81802",
+    "file": "faq-81802.txt"
+  },
+  {
+    "id": "34808",
+    "kind": "guides",
+    "title": "Pokemon Locations FAQ",
+    "author": "seanolan",
+    "meta": "v1.1 · 32KB · 2005",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/34808",
+    "file": "faq-34808.txt"
+  },
+  {
+    "id": "46982",
+    "kind": "guides",
+    "title": "Pokemon Type/Weaknesses FAQ",
+    "author": "211kyle211",
+    "meta": "v1.2 · 143KB · 2007",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/46982",
+    "file": "faq-46982.txt"
+  },
+  {
+    "id": "32473",
+    "kind": "guides",
+    "title": "Secret Base FAQ",
+    "author": "Mew_Jadester",
+    "meta": "v9.0 · 33KB · 2004",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/32473",
+    "file": "faq-32473.txt"
+  },
+  {
+    "id": "45052",
+    "kind": "guides",
+    "title": "Series Pokemon Catching Guide",
+    "author": "SpoonMan54321",
+    "meta": "v3.3 · 202KB · 2008",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/45052",
+    "file": "faq-45052.txt"
+  },
+  {
+    "id": "47328",
+    "kind": "guides",
+    "title": "Team Building FAQ",
+    "author": "RishMister",
+    "meta": "v1.7 · 43KB · 2007",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/47328",
+    "file": "faq-47328.txt"
+  },
+  {
+    "id": "41549",
+    "kind": "guides",
+    "title": "TM/HM List",
+    "author": "GhostOfChaos",
+    "meta": "v1.01 · 15KB · 2006",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/41549",
+    "file": "faq-41549.txt"
+  },
+  {
+    "id": "38943",
+    "kind": "guides",
+    "title": "Guide and Walkthrough (Spanish)",
+    "author": "gnoblis",
+    "meta": "v1.5 · 166KB · 2006",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/38943",
+    "file": "faq-38943.txt"
+  },
+  {
+    "id": "77433",
+    "kind": "guides",
+    "title": "Walkthrough (Portuguese)",
+    "author": "maguix",
+    "meta": "HTML v1.0 · 225KB · 2019",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/77433",
+    "file": "faq-77433.txt"
+  },
+  {
+    "id": "38469",
+    "kind": "guides",
+    "title": "Pro Action Replay Codes",
+    "author": "labmaster",
+    "meta": "v0.20 · 102KB · 2005",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/38469",
+    "file": "faq-38469.txt"
+  },
+  {
+    "id": "13390-abandoned-ship-map",
+    "kind": "maps",
+    "title": "Abandoned Ship Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13390-abandoned-ship-map",
+    "file": "map-13390-abandoned-ship-map.txt"
+  },
+  {
+    "id": "13393-artisian-cave-map",
+    "kind": "maps",
+    "title": "Artisan Cave Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13393-artisian-cave-map",
+    "file": "map-13393-artisian-cave-map.txt"
+  },
+  {
+    "id": "2092-dewford-gym-map",
+    "kind": "maps",
+    "title": "Dewford Gym Map",
+    "author": "kirbyroks",
+    "meta": "2005",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/2092-dewford-gym-map",
+    "file": "map-2092-dewford-gym-map.txt"
+  },
+  {
+    "id": "3383-eastern-sea-map",
+    "kind": "maps",
+    "title": "Eastern Sea Map",
+    "author": "Rain_Dance",
+    "meta": "v1.0 · 2006",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/3383-eastern-sea-map",
+    "file": "map-3383-eastern-sea-map.txt"
+  },
+  {
+    "id": "2233-egg-group-links",
+    "kind": "maps",
+    "title": "Egg Group Links",
+    "author": "Myst_Erik_Ery",
+    "meta": "2005",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/2233-egg-group-links",
+    "file": "map-2233-egg-group-links.txt"
+  },
+  {
+    "id": "13398-fiery-path-map",
+    "kind": "maps",
+    "title": "Fiery Path Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13398-fiery-path-map",
+    "file": "map-13398-fiery-path-map.txt"
+  },
+  {
+    "id": "13392-granite-cave-map",
+    "kind": "maps",
+    "title": "Granite Cave Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13392-granite-cave-map",
+    "file": "map-13392-granite-cave-map.txt"
+  },
+  {
+    "id": "1621-hoenn-world-map",
+    "kind": "maps",
+    "title": "Hoenn World Map",
+    "author": "ShinyCelebi",
+    "meta": "2004",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/1621-hoenn-world-map",
+    "file": "map-1621-hoenn-world-map.txt"
+  },
+  {
+    "id": "1623-land-caves-map",
+    "kind": "maps",
+    "title": "Land Caves Map",
+    "author": "Mew_Jadester",
+    "meta": "2004",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/1623-land-caves-map",
+    "file": "map-1623-land-caves-map.txt"
+  },
+  {
+    "id": "1651-lavaridge-town-gym-warps-map",
+    "kind": "maps",
+    "title": "Lavaridge Town Gym Warps Map",
+    "author": "Mew_Jadester",
+    "meta": "2004",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/1651-lavaridge-town-gym-warps-map",
+    "file": "map-1651-lavaridge-town-gym-warps-map.txt"
+  },
+  {
+    "id": "2118-mauville-gym-map",
+    "kind": "maps",
+    "title": "Mauville Gym Map",
+    "author": "kirbyroks",
+    "meta": "v1.0 · 2005",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/2118-mauville-gym-map",
+    "file": "map-2118-mauville-gym-map.txt"
+  },
+  {
+    "id": "13391-meteor-falls-map",
+    "kind": "maps",
+    "title": "Meteor Falls Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13391-meteor-falls-map",
+    "file": "map-13391-meteor-falls-map.txt"
+  },
+  {
+    "id": "13396-mirage-tower-map",
+    "kind": "maps",
+    "title": "Mirage Tower Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13396-mirage-tower-map",
+    "file": "map-13396-mirage-tower-map.txt"
+  },
+  {
+    "id": "1608-mossdeep-city-gym-warps-map",
+    "kind": "maps",
+    "title": "Mossdeep City Gym Warps Map",
+    "author": "Mew_Jadester",
+    "meta": "2004",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/1608-mossdeep-city-gym-warps-map",
+    "file": "map-1608-mossdeep-city-gym-warps-map.txt"
+  },
+  {
+    "id": "13395-mount-pyre-map",
+    "kind": "maps",
+    "title": "Mount Pyre Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13395-mount-pyre-map",
+    "file": "map-13395-mount-pyre-map.txt"
+  },
+  {
+    "id": "13397-new-mauville-map",
+    "kind": "maps",
+    "title": "New Mauville Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13397-new-mauville-map",
+    "file": "map-13397-new-mauville-map.txt"
+  },
+  {
+    "id": "13399-petalburg-woods-map",
+    "kind": "maps",
+    "title": "Petalburg Woods Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13399-petalburg-woods-map",
+    "file": "map-13399-petalburg-woods-map.txt"
+  },
+  {
+    "id": "13389-route-124-underwater-maze-map",
+    "kind": "maps",
+    "title": "Route 124: Underwater Maze Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13389-route-124-underwater-maze-map",
+    "file": "map-13389-route-124-underwater-maze-map.txt"
+  },
+  {
+    "id": "13401-rusturf-tunnel-map",
+    "kind": "maps",
+    "title": "Rusturf Tunnel Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13401-rusturf-tunnel-map",
+    "file": "map-13401-rusturf-tunnel-map.txt"
+  },
+  {
+    "id": "13402-ss-tidal-map",
+    "kind": "maps",
+    "title": "S.S. Tidal Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13402-ss-tidal-map",
+    "file": "map-13402-ss-tidal-map.txt"
+  },
+  {
+    "id": "13383-safari-zone-map",
+    "kind": "maps",
+    "title": "Safari Zone Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13383-safari-zone-map",
+    "file": "map-13383-safari-zone-map.txt"
+  },
+  {
+    "id": "1622-sea-caves-map",
+    "kind": "maps",
+    "title": "Sea Caves Map",
+    "author": "Mew_Jadester",
+    "meta": "2004",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/1622-sea-caves-map",
+    "file": "map-1622-sea-caves-map.txt"
+  },
+  {
+    "id": "13386-seafloor-cavern-map",
+    "kind": "maps",
+    "title": "Seafloor Cavern Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13386-seafloor-cavern-map",
+    "file": "map-13386-seafloor-cavern-map.txt"
+  },
+  {
+    "id": "13387-shoal-cave-map",
+    "kind": "maps",
+    "title": "Shoal Cave Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13387-shoal-cave-map",
+    "file": "map-13387-shoal-cave-map.txt"
+  },
+  {
+    "id": "13400-sky-pillar-map",
+    "kind": "maps",
+    "title": "Sky Pillar Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13400-sky-pillar-map",
+    "file": "map-13400-sky-pillar-map.txt"
+  },
+  {
+    "id": "1607-sootopolis-city-gym-map",
+    "kind": "maps",
+    "title": "Sootopolis City Gym Map",
+    "author": "Mew_Jadester",
+    "meta": "2004",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/1607-sootopolis-city-gym-map",
+    "file": "map-1607-sootopolis-city-gym-map.txt"
+  },
+  {
+    "id": "13394-team-aqua-hideout-map",
+    "kind": "maps",
+    "title": "Team Aqua Hideout Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13394-team-aqua-hideout-map",
+    "file": "map-13394-team-aqua-hideout-map.txt"
+  },
+  {
+    "id": "13384-team-magma-hideout-map",
+    "kind": "maps",
+    "title": "Team Magma Hideout Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13384-team-magma-hideout-map",
+    "file": "map-13384-team-magma-hideout-map.txt"
+  },
+  {
+    "id": "13385-trick-house-map",
+    "kind": "maps",
+    "title": "Trick House Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13385-trick-house-map",
+    "file": "map-13385-trick-house-map.txt"
+  },
+  {
+    "id": "7462-trick-house-puzzle-8-solution",
+    "kind": "maps",
+    "title": "Trick House Puzzle 8 Solution",
+    "author": "LuigiSan",
+    "meta": "2011",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/7462-trick-house-puzzle-8-solution",
+    "file": "map-7462-trick-house-puzzle-8-solution.txt"
+  },
+  {
+    "id": "1625-type-chart",
+    "kind": "maps",
+    "title": "Type Chart",
+    "author": "Mew_Jadester",
+    "meta": "2004",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/1625-type-chart",
+    "file": "map-1625-type-chart.txt"
+  },
+  {
+    "id": "13388-victory-road-map",
+    "kind": "maps",
+    "title": "Victory Road Map",
+    "author": "StarFighters76",
+    "meta": "2017",
+    "url": "https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/map/13388-victory-road-map",
+    "file": "map-13388-victory-road-map.txt"
+  }
+]

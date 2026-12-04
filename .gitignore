@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vite/
+*.log
+.DS_Store
+
+# Raw archived GameFAQs guide text is a local source snapshot only.
+# It is copyrighted by its authors and is not part of this open-source codebase.
+public/gamefaqs/
