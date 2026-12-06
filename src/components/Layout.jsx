@@ -3,9 +3,10 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   Home, Sparkles, Map, Dna, Zap, Star, Package, MapPin, Trophy, Swords,
   BookOpen, Lightbulb, ListChecks, ExternalLink, Search, Menu, X, Command, CornerDownLeft,
-  CircleDot, Layers3, Dumbbell, Baby,
+  CircleDot, Layers3, Dumbbell, Baby, Sun, Moon,
 } from 'lucide-react'
 import { useGame } from '../context/GameContext'
+import { useTheme } from '../context/ThemeContext'
 
 const icons = { Home, Sparkles, Map, Dna, Zap, Star, Package, MapPin, Trophy, Swords, BookOpen, Lightbulb, ListChecks, ExternalLink, Dumbbell, Baby }
 
@@ -141,6 +142,7 @@ function SearchModal({ open, onClose, data }) {
 
 export default function Layout() {
   const data = useGame()
+  const { theme, toggleTheme } = useTheme()
   const { game, pageTitles, supportedGames, navGroups } = data
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -162,14 +164,14 @@ export default function Layout() {
 
   return (
     <div className="app-bg min-h-screen">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] border-r border-emerald-400/10 bg-[#061710]/90 backdrop-blur-xl lg:block">
+      <aside className="wiki-sidebar fixed inset-y-0 left-0 z-40 hidden w-[264px] border-r border-emerald-400/10 bg-[#061710]/90 backdrop-blur-xl lg:block">
         <SidebarContent game={game} navGroups={navGroups} supportedGames={supportedGames} />
       </aside>
 
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden" onMouseDown={() => setSidebarOpen(false)}>
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
-          <aside className="absolute inset-y-0 left-0 w-[264px] border-r border-emerald-400/20 bg-[#061710]" onMouseDown={(e) => e.stopPropagation()}>
+          <aside className="wiki-drawer absolute inset-y-0 left-0 w-[264px] border-r border-emerald-400/20 bg-[#061710]" onMouseDown={(e) => e.stopPropagation()}>
             <button onClick={() => setSidebarOpen(false)} className="absolute right-3 top-5 z-10 rounded-lg p-1.5 text-emerald-100/50 hover:bg-white/10 hover:text-white"><X size={18} /></button>
             <SidebarContent game={game} navGroups={navGroups} supportedGames={supportedGames} onNavigate={() => setSidebarOpen(false)} />
           </aside>
@@ -177,7 +179,7 @@ export default function Layout() {
       )}
 
       <div className="relative z-10 lg:pl-[264px]">
-        <header className="sticky top-0 z-30 border-b border-emerald-400/10 bg-[#04140f]/85 backdrop-blur-xl">
+        <header className="wiki-header sticky top-0 z-30 border-b border-emerald-400/10 bg-[#04140f]/85 backdrop-blur-xl">
           <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6 lg:px-10">
             <button onClick={() => setSidebarOpen(true)} className="rounded-lg p-2 text-emerald-100/50 transition hover:bg-white/10 hover:text-white lg:hidden"><Menu size={20} /></button>
             <div className="flex min-w-0 items-center gap-2 text-sm">

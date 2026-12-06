@@ -141,17 +141,18 @@ export function TypeBadge({ type, size = 'md', className = '' }) {
   )
 }
 
-export function spriteUrl(id, official = false, baseUrl = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/') {
+export function spriteUrl(id, official = false, baseUrl = '/sprites/pokemon/') {
   return official
-    ? `${baseUrl}other/official-artwork/${id}.png`
-    : `${baseUrl}versions/generation-iii/emerald/${id}.png`
+    ? `${baseUrl}official/${id}.png`
+    : `${baseUrl}gen3/${id}.png`
 }
 
 export function PokemonSprite({ id, name, official = false, className = '', baseUrl }) {
-  const url = baseUrl || 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/'
+  const url = baseUrl || '/sprites/pokemon/'
   const [src, setSrc] = useState(spriteUrl(id, official, url))
   useEffect(() => setSrc(spriteUrl(id, official, url)), [id, official, url])
-  const fallback = `${url}${id}.png`
+  // If official artwork is missing for a species, fall back to its local Gen III sprite.
+  const fallback = spriteUrl(id, false, url)
   return (
     <img src={src} alt={name} loading="lazy" onError={() => { if (src !== fallback) setSrc(fallback) }}
       className={`${official ? 'object-contain' : 'pixelated object-contain'} ${className}`} />

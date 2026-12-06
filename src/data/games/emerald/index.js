@@ -20,7 +20,7 @@ export const data = {
   hiddenItems,
   ...training,
   ...pickup,
-  baseUrl: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/',
+  baseUrl: '/sprites/pokemon/',
 }
 
 export default data

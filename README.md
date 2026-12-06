@@ -34,6 +34,16 @@ npm run preview
 
 Node 20+ is recommended. No API keys or backend are required; everything runs client-side.
 
+### Fully offline
+
+All data and visual assets used to render the wiki are bundled in the repo:
+
+- Pokédex, moves, abilities, items, locations and guide-derived facts live in local JSON/JS files.
+- All 386 Generation III sprites and all 386 official artwork images are in `public/sprites/pokemon/`.
+- The Outfit and Plus Jakarta Sans fonts are in `public/fonts/`.
+
+No network requests are needed to view the site. External links in the UI are only outbound citations to the original sources. To refresh the sprite/artwork snapshot, run `node scripts/download-assets.mjs` once while online.
+
 ---
 
 ## Data sources & attribution
@@ -89,8 +99,13 @@ src/
     UI.jsx                       # shared UI primitives
     pages/                       # one lazily loaded file per page
 scripts/
+  download-assets.mjs            # refreshes local sprites/artwork while online
   local-save-server.mjs          # optional helper used while archiving guide text
-public/gamefaqs/                 # local, gitignored source snapshot (not published)
+public/
+  fonts/                         # bundled Outfit + Plus Jakarta Sans woff2
+  sprites/pokemon/gen3/          # 386 local Generation III sprites
+  sprites/pokemon/official/      # 386 local official artwork images
+  gamefaqs/                      # local, gitignored source snapshot (not published)
 ```
 
 ---

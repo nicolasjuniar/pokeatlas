@@ -69,7 +69,7 @@ export default function Home() {
             </div>
             <div className="pulse-ring absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full border border-emerald-400/30" />
             <div className="animate-float absolute left-1/2 top-1/2 w-[300px] -translate-x-1/2 -translate-y-1/2 sm:w-[380px]">
-              <img src={`${baseUrl}other/official-artwork/384.png`} alt={gameInfo.boxLegend}
+              <img src={`${baseUrl}official/384.png`} alt={gameInfo.boxLegend}
                 className="h-full w-full object-contain drop-shadow-[0_20px_35px_rgba(52,211,153,0.45)]" />
             </div>
             <div className="animate-float-slow absolute left-0 top-6 hidden rounded-xl border border-emerald-400/25 bg-[#061710]/90 px-3 py-2 backdrop-blur sm:block">

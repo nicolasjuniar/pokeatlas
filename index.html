@@ -4,11 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#04140f" />
+    <script>
+      try { document.documentElement.dataset.theme = localStorage.getItem('pokeatlas.theme') === 'light' ? 'light' : 'dark' } catch (e) { document.documentElement.dataset.theme = 'dark' }
+    </script>
     <meta name="description" content="PokéAtlas — an open-source Pokémon game wiki. Currently covering Pokémon Emerald: Generation III Pokédex, Attackdex, abilities, items, Hoenn maps, Battle Frontier, training, breeding, and more." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23063426' stroke='%2334d399' stroke-width='6'/%3E%3Cpath d='M4 50h92' stroke='%2334d399' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='17' fill='%2304120d' stroke='%2334d399' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23a7f3d0'/%3E%3C/svg%3E" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <title>PokéAtlas — Pokémon Game Wiki (Emerald Edition)</title>
   </head>
   <body>
