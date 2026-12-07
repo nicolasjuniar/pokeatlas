@@ -20,6 +20,7 @@ The Emerald edition currently includes:
 - **Training & Breeding** — EV/IV rules, natures, vitamins, EV-reducing berries, Egg Groups and inheritance rules.
 - **Pickup & Hidden Items** — reward tables by level/floor and every Itemfinder location in Hoenn.
 - **Global search** (`⌘K` / `Ctrl+K`) across pages, Pokémon, moves, abilities, items and worlds.
+- **Light & dark themes** — toggle with the sun/moon button in the header. The choice is stored in `localStorage` and applied before first paint.
 
 ---
 
@@ -43,6 +44,10 @@ All data and visual assets used to render the wiki are bundled in the repo:
 - The Outfit and Plus Jakarta Sans fonts are in `public/fonts/`.
 
 No network requests are needed to view the site. External links in the UI are only outbound citations to the original sources. To refresh the sprite/artwork snapshot, run `node scripts/download-assets.mjs` once while online.
+
+### Themes
+
+The header contains a theme toggle (sun/moon). The active theme is saved under `pokeatlas.theme` in `localStorage` and set on `<html data-theme>` by an inline script before React loads, so there is no flash of the wrong theme. Theme colors are driven by CSS custom properties in `src/index.css`; third-party color utilities are remapped for light mode.
 
 ---
 

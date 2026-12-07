@@ -29,7 +29,7 @@ export default function Home() {
   return (
     <div className="fade-in space-y-12">
       {/* HERO */}
-      <section className="relative overflow-hidden rounded-3xl border border-emerald-400/20 bg-gradient-to-br from-emerald-950/80 via-[#071b14] to-[#0b2418] px-6 py-12 sm:px-10 sm:py-16">
+      <section className="wiki-hero relative overflow-hidden rounded-3xl border border-emerald-400/20 bg-gradient-to-br from-emerald-950/80 via-[#071b14] to-[#0b2418] px-6 py-12 sm:px-10 sm:py-16">
         <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-emerald-500/20 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 left-1/3 h-80 w-80 rounded-full bg-lime-400/10 blur-3xl" />
         <div className="pointer-events-none absolute inset-0 grid-pattern opacity-40" />
@@ -43,9 +43,10 @@ export default function Home() {
               <span className="mt-2 block text-[0.42em] font-extrabold tracking-[0.35em] text-emerald-100/60">{game.edition.toUpperCase()}</span>
             </h1>
             <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-emerald-100/65 sm:text-base">
-              One atlas for the whole of Hoenn. Generation III Pokédex, moves, abilities, items, gyms,
-              Battle Frontier, a full walkthrough, and the <span className="font-semibold text-white">GameFAQs</span> guide archive —
-              compiled from <span className="font-semibold text-white">Serebii</span> and <span className="font-semibold text-white">Bulbapedia</span>.
+              One atlas for the whole of Hoenn. Generation III Pokédex, Attackdex, abilities, items, gyms,
+              Battle Frontier, training and breeding rules, plus a full walkthrough — compiled from{' '}
+              <span className="font-semibold text-white">GameFAQs</span>, <span className="font-semibold text-white">Serebii</span> and{' '}
+              <span className="font-semibold text-white">Bulbapedia</span>.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/pokedex" className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-lime-400 px-5 py-3 text-sm font-extrabold text-emerald-950 shadow-[0_10px_30px_-10px_rgba(52,211,153,0.9)] transition hover:scale-[1.03]">
@@ -72,11 +73,11 @@ export default function Home() {
               <img src={`${baseUrl}official/384.png`} alt={gameInfo.boxLegend}
                 className="h-full w-full object-contain drop-shadow-[0_20px_35px_rgba(52,211,153,0.45)]" />
             </div>
-            <div className="animate-float-slow absolute left-0 top-6 hidden rounded-xl border border-emerald-400/25 bg-[#061710]/90 px-3 py-2 backdrop-blur sm:block">
+            <div className="animate-float-slow absolute left-0 top-6 hidden rounded-xl border border-emerald-400/25 wiki-float bg-[#061710]/90 px-3 py-2 backdrop-blur sm:block">
               <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300/60">Mascot</div>
               <div className="font-display text-sm font-bold text-white">{gameInfo.boxLegend}</div>
             </div>
-            <div className="animate-float absolute bottom-4 right-0 hidden rounded-xl border border-lime-400/25 bg-[#061710]/90 px-3 py-2 backdrop-blur sm:block">
+            <div className="animate-float absolute bottom-4 right-0 hidden rounded-xl border border-lime-400/25 wiki-float bg-[#061710]/90 px-3 py-2 backdrop-blur sm:block">
               <div className="text-[10px] font-bold uppercase tracking-wider text-lime-300/60">Region</div>
               <div className="font-display text-sm font-bold text-white">{game.region}</div>
             </div>

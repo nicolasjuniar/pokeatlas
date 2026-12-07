@@ -13,6 +13,7 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#04140f' : '#eef5f0')
     try { localStorage.setItem('pokeatlas.theme', theme) } catch { /* storage disabled */ }
   }, [theme])
 
