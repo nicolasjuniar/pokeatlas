@@ -1,0 +1,131 @@
+import { useMemo } from 'react'
+import { Link, useParams, Navigate } from 'react-router-dom'
+import { ArrowLeft, MapPin, Bug, Package, Users, Swords, Shield } from 'lucide-react'
+import { useGame } from '../../context/GameContext'
+import { PageHeader, SectionTitle, Panel, Badge, TypeBadge, LocationMap } from '../UI'
+
+export default function LocationDetail() {
+  const { slug } = useParams()
+  const { pokearth, game, pokemon } = useGame()
+  const loc = pokearth.find(l => l.slug === slug)
+  const nameToId = useMemo(() => Object.fromEntries(pokemon.map(p => [p.name.toLowerCase(), p.id])), [pokemon])
+
+  if (!loc) return <Navigate to="/locations" replace />
+
+  const versionKey = game.id === 'emerald' ? 'emerald' : game.id
+  const encounters = loc.encounters.filter(e => e.game === versionKey || e.game === 'ruby-sapphire')
+  const methods = [...new Set(encounters.map(e => e.method))]
+  const trainers = loc.trainerDetails || []
+
+  return (
+    <div className="fade-in space-y-7">
+      <Link to="/locations" className="inline-flex items-center gap-2 text-xs font-bold text-emerald-300 hover:text-emerald-200"><ArrowLeft size={14} /> All locations</Link>
+
+      <PageHeader eyebrow="Pokéarth · Hoenn" title={loc.name} icon={MapPin}
+        description={loc.description}
+        right={<div className="hidden shrink-0 sm:block"><Badge color="#34d399">{game.shortName}</Badge></div>} />
+
+      {Object.keys(loc.exits).length > 0 && (
+        <Panel className="flex flex-wrap gap-2 p-4">
+          {Object.entries(loc.exits).map(([k, v]) => (
+            <Badge key={k} color="#a78bfa" className="normal-case">{k}: {v}</Badge>
+          ))}
+        </Panel>
+      )}
+
+      <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
+        <div>
+          <Panel className="overflow-hidden p-3">
+            <LocationMap src={loc.mapImage} alt={`${loc.name} map`} className="w-full rounded-xl" />
+          </Panel>
+          <p className="mt-2 text-[10px] text-emerald-100/35">Source: Serebii Pokéarth (Gen III)</p>
+        </div>
+
+        <div className="space-y-7">
+          {/* WILD POKEMON */}
+          <div>
+            <SectionTitle title="Wild Pokémon" subtitle={`Encounters in ${game.name}`} icon={Bug} />
+            {methods.length ? (
+              <div className="space-y-3">
+                {methods.map(method => (
+                  <Panel key={method} className="overflow-hidden">
+                    <div className="border-b border-emerald-400/10 bg-emerald-400/[0.05] px-4 py-2.5 text-xs font-bold text-emerald-200">{method}</div>
+                    <div className="divide-y divide-emerald-400/10">
+                      {encounters.filter(e => e.method === method).flatMap((e, ei) => e.pokemon.map((p, i) => {
+                        const id = nameToId[p.name.toLowerCase()]
+                        const mon = id ? pokemon.find(m => m.id === id) : null
+                        return (
+                          <div key={`${ei}-${i}`} className="flex items-center gap-3 px-4 py-2.5 text-xs">
+                            {id ? (
+                              <Link to={`/pokedex/${id}`} className="w-36 shrink-0 font-semibold text-white hover:text-emerald-200">{p.name}</Link>
+                            ) : <span className="w-36 shrink-0 font-semibold text-white">{p.name}</span>}
+                            <span className="hidden w-24 shrink-0 gap-1 sm:flex">{mon?.types.map(t => <TypeBadge key={t} type={t} size="sm" />)}</span>
+                            <span className="ml-auto font-bold text-emerald-300">{p.rate}</span>
+                            <span className="w-16 shrink-0 text-right text-emerald-100/50">{p.level}</span>
+                          </div>
+                        )
+                      }))}
+                    </div>
+                  </Panel>
+                ))}
+              </div>
+            ) : <Panel className="p-5 text-xs text-emerald-100/40">No wild Pokémon recorded for this location in this version.</Panel>}
+          </div>
+
+          {/* ITEMS */}
+          <div>
+            <SectionTitle title="Items" subtitle={`${loc.items.length} findable items`} icon={Package} />
+            {loc.items.length ? (
+              <Panel className="overflow-hidden">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-emerald-400/[0.06] text-[10px] uppercase tracking-wider text-emerald-100/40">
+                    <tr><th className="px-4 py-2.5">Item</th><th className="px-4 py-2.5">How to get it</th></tr>
+                  </thead>
+                  <tbody className="divide-y divide-emerald-400/10">
+                    {loc.items.map((it, i) => (
+                      <tr key={i} className="hover:bg-emerald-400/[0.05]">
+                        <td className="px-4 py-2 font-semibold text-white">{it.item}</td>
+                        <td className="px-4 py-2 text-emerald-100/60">{it.method}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </Panel>
+            ) : <Panel className="p-5 text-xs text-emerald-100/40">No items recorded here.</Panel>}
+          </div>
+
+          {/* TRAINERS */}
+          <div>
+            <SectionTitle title="Trainers" subtitle={`${trainers.length} trainer${trainers.length === 1 ? '' : 's'} in this area`} icon={Users} />
+            {trainers.length ? (
+              <div className="space-y-3">
+                {trainers.map((t, ti) => (
+                  <Panel key={ti} className="p-5">
+                    <div className="flex items-center gap-2 text-sm font-bold text-white"><Users size={15} className="text-emerald-300" /> {t.name}</div>
+                    <div className="mt-4 space-y-3">
+                      {t.pokemon.map((p, pi) => (
+                        <div key={pi} className="rounded-xl border border-emerald-400/10 bg-black/20 p-3">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-display text-sm font-bold text-emerald-200">{p.name}</span>
+                            <Badge color="#fbbf24" className="normal-case">{p.level}</Badge>
+                            <span className="ml-auto text-[10px] font-semibold text-emerald-100/40">{p.held || 'No Item'}</span>
+                          </div>
+                          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                            <Swords size={12} className="text-emerald-300/50" />
+                            {p.moves.length ? p.moves.map((m, mi) => (
+                              <span key={mi} className="rounded-md border border-emerald-400/15 bg-emerald-400/[0.06] px-2 py-0.5 text-[10px] text-emerald-100/70">{m}</span>
+                            )) : <span className="text-[10px] text-emerald-100/30">No moves listed</span>}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </Panel>
+                ))}
+              </div>
+            ) : <Panel className="p-5 text-xs text-emerald-100/40">No trainers recorded here.</Panel>}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

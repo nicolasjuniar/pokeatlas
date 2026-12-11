@@ -26,12 +26,12 @@ function TeamTable({ team }) {
 }
 
 export default function Gyms() {
-  const { gymLeaders, eliteFour, typeColors } = useGame()
+  const { game, gymLeaders, eliteFour, typeColors } = useGame()
   const [tab, setTab] = useState('Gym Leaders')
   return (
     <div className="fade-in">
       <PageHeader eyebrow="The Hoenn Region" title="Gym Leaders & Elite Four" icon={Trophy}
-        description="The actual rosters used in Pokémon Emerald, not Ruby/Sapphire. Gym and Elite Four data comes from Serebii.net's Emerald Gyms/Elite Four pages." />
+        description={`The actual rosters used in ${game.name}. Gym and Elite Four data comes from Serebii.net's version-specific Hoenn pages.`} />
 
       <div className="mb-6 flex gap-2">
         {['Gym Leaders', 'Elite Four'].map(t => (
@@ -94,8 +94,8 @@ export default function Gyms() {
       )}
 
       <div className="mt-8 flex flex-wrap gap-4 text-xs font-semibold">
-        <ExternalLinkItem href="https://serebii.net/emerald/gym.shtml">Serebii: Hoenn Gyms <ExternalLink size={12} className="inline" /></ExternalLinkItem>
-        <ExternalLinkItem href="https://serebii.net/emerald/elite.shtml">Serebii: Hoenn Elite Four <ExternalLink size={12} className="inline" /></ExternalLinkItem>
+        <ExternalLinkItem href={game.id === 'emerald' ? 'https://serebii.net/emerald/gym.shtml' : 'https://www.serebii.net/rubysapphire/gyms.shtml'}>Serebii: Hoenn Gyms <ExternalLink size={12} className="inline" /></ExternalLinkItem>
+        <ExternalLinkItem href={game.id === 'emerald' ? 'https://serebii.net/emerald/elite.shtml' : 'https://www.serebii.net/rubysapphire/elitefour.shtml'}>Serebii: Hoenn Elite Four <ExternalLink size={12} className="inline" /></ExternalLinkItem>
         <ExternalLinkItem href="https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/39455">GameFAQs: Gym Leader Guide <ExternalLink size={12} className="inline" /></ExternalLinkItem>
       </div>
     </div>

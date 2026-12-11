@@ -1,6 +1,6 @@
 # PokéAtlas
 
-An open-source, game-agnostic Pokémon wiki built with **React**, **Vite** and **Tailwind CSS**. It is designed to host multiple Pokémon titles, but **only Pokémon Emerald is supported today**. All interface text is in English.
+An open-source Pokémon game wiki built with **React**, **Vite** and **Tailwind CSS**. It currently supports three Generation III titles: **Pokémon Ruby, Pokémon Sapphire and Pokémon Emerald**. The architecture is game-agnostic so more games can be added later. All interface text is in English.
 
 PokéAtlas is an unofficial fan project. It is not affiliated with, endorsed by, or connected to Nintendo, Game Freak, The Pokémon Company, GameFAQs, Fandom, Serebii.net or Bulbapedia.
 
@@ -8,18 +8,20 @@ PokéAtlas is an unofficial fan project. It is not affiliated with, endorsed by,
 
 ## What is inside
 
-The Emerald edition currently includes:
+Each supported game currently includes:
 
 - **National Pokédex** — all 386 obtainable species with Generation III types, base stats, abilities, Egg Groups, evolution chains, level-up moves, TM/HM compatibility and Egg Moves.
-- **Attackdex** — all 354 Emerald moves with effects, target, flags, contest data, and the Pokémon that learn each move (modeled after Serebii's Attackdex).
-- **Abilities & Items** — 76 Generation III abilities and 309 items described in the Emerald version.
-- **Hoenn atlas** — cities, routes 101–134, caves and event locations.
-- **Gyms & Elite Four** — the actual Emerald rosters, movesets and held items.
-- **Battle Frontier** — seven facilities, Frontier Brains, Symbols and Brain teams.
+- **Attackdex** — all 354 Generation III moves with effects, target, flags, contest data, and version-specific learners (modeled after Serebii's Attackdex).
+- **Abilities & Items** — 76 Generation III abilities and version-specific item lists (309 in Emerald, 281 in Ruby/Sapphire).
+- **Hoenn atlas** — 99 Pokéarth locations, each with its own detail page: exits, local map image (with offline fallback), version-specific wild Pokémon (species/rate/level), items, and complete trainer rosters with levels, moves and held items.
+- **Gyms & Elite Four** — version-specific rosters, movesets and held items (including Wallace vs. Juan and Steven vs. Wallace as Champion).
+- **Battle Frontier** — seven facilities and Frontier Brains in Emerald; the Battle Tower only in Ruby/Sapphire.
+- **Version Exclusives** — species unique to Ruby or Sapphire, with the partner version required to complete the Pokédex.
 - **Contests, Tips, Glossary** — contest categories/ranks, the Generation III type chart, cloning glitch notes and terminology.
 - **Training & Breeding** — EV/IV rules, natures, vitamins, EV-reducing berries, Egg Groups and inheritance rules.
 - **Pickup & Hidden Items** — reward tables by level/floor and every Itemfinder location in Hoenn.
 - **Global search** (`⌘K` / `Ctrl+K`) across pages, Pokémon, moves, abilities, items and worlds.
+- **Game switcher** — use the header dropdown to switch between Emerald, Ruby and Sapphire without leaving the wiki.
 - **Light & dark themes** — toggle with the sun/moon button in the header. The choice is stored in `localStorage` and applied before first paint.
 
 ---
@@ -57,10 +59,10 @@ PokéAtlas does not invent game data. It compiles and cross-checks publicly avai
 
 | Source | Used for | Link |
 | --- | --- | --- |
-| **GameFAQs** | Guide archive used as a **knowledge base**: breeding/EV/IV rules, Pickup reward tables, hidden-item locations, cloning notes. Raw guide text is *not* a wiki section. | [Emerald FAQ page](https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs) |
-| **Serebii.net** | Hoenn Pokéarth locations, Gym Leader and Elite Four teams, Battle Frontier facilities/Brains, Attackdex-style move database inspiration. | [Emerald section](https://serebii.net/emerald/) · [Attackdex](https://www.serebii.net/attackdex/) |
-| **Bulbapedia** | Release dates, "upper version" classification, story synopsis and changes from Ruby & Sapphire. | [Pokémon Emerald Version](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Emerald_Version) |
-| **veekun / PokéAPI dataset** | Generation III base data: 386 species, 354 moves, 76 abilities, 309 items, Hoenn Dex numbers, learnsets, Egg Moves and TM/HM numbers (`version_group_id = 6`, Emerald). | [veekun/pokedex](https://github.com/veekun/pokedex) |
+| **GameFAQs** | Version-specific guide archives used as a **knowledge base**: breeding/EV/IV rules, Pickup reward tables, hidden-item locations, cloning notes. Raw guide text is *not* a wiki section. | [Emerald](https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs) · [Ruby](https://gamefaqs.gamespot.com/gba/471243-pokemon-ruby-version/faqs) · [Sapphire](https://gamefaqs.gamespot.com/gba/563596-pokemon-sapphire-version/faqs) |
+| **Serebii.net** | Hoenn Pokéarth (locations, wild Pokémon, items, trainers, map images), Gym Leader and Elite Four teams, Battle Frontier/Battle Tower, version exclusives, Attackdex-style move data. | [Pokéarth](https://www.serebii.net/pokearth/hoenn/) · [Ruby & Sapphire](https://www.serebii.net/rubysapphire/) · [Emerald](https://serebii.net/emerald/) |
+| **Bulbapedia** | Release dates, paired/upper version classification, story synopses and version differences. | [Ruby & Sapphire](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Ruby_and_Sapphire_Versions) · [Emerald](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Emerald_Version) |
+| **veekun / PokéAPI dataset** | Generation III base data: 386 species, 354 moves, 76 abilities, Hoenn Dex numbers, learnsets, Egg Moves and TM/HM numbers. `version_group_id = 6` for Emerald and `5` for Ruby/Sapphire. | [veekun/pokedex](https://github.com/veekun/pokedex) |
 | **PokeAPI sprites** | Generation III sprites (64×64) and official artwork used for illustration. | [PokeAPI/sprites](https://github.com/PokeAPI/sprites) |
 
 ### How GameFAQs is used
@@ -86,25 +88,25 @@ src/
     typeColors.js                # shared type colors
     games/
       registry.js                # supported games registry
-      emerald/
-        index.js                 # assembles the Emerald dataset
-        game.js                  # curated Emerald content
-        training.js              # EV/IV/nature/breeding rules
-        pickup.js                # Pickup reward tables
-        pokemon.json             # 386 species
-        moves.json               # 354 moves with effects/flags
-        abilities.json           # 76 abilities
-        items.json               # 309 items
-        hiddenItems.json         # 44 Itemfinder locations
-        hoennDex.json            # 202 Hoenn Dex species IDs
-        machines.json            # move → TM/HM number
-        guides.js                # source-link metadata only
+      emerald/                   # Emerald dataset (version group 6)
+        index.js, game.js, training.js, pickup.js, guides.js
+        pokemon.json, moves.json, abilities.json, items.json
+        hiddenItems.json, hoennDex.json, machines.json
+      gen3/                      # shared Generation III / Ruby-Sapphire data
+        shared.js                # shared arrays + story factory
+        rsData.js                # Ruby/Sapphire gyms, Elite Four, Battle Tower
+        learnsets-rs.json        # version group 5 learnsets + Egg Moves
+        items-rs.json            # items described in Ruby/Sapphire
+        pokearth.json            # 99 locations: exits, encounters, items, trainers
+      ruby/index.js              # Ruby dataset
+      sapphire/index.js          # Sapphire dataset
   components/
     Layout.jsx                   # sidebar, header, global search
     UI.jsx                       # shared UI primitives
     pages/                       # one lazily loaded file per page
 scripts/
   download-assets.mjs            # refreshes local sprites/artwork while online
+  scrape-pokearth.mjs            # refreshes the Hoenn Pokéarth dataset while online
   local-save-server.mjs          # optional helper used while archiving guide text
 public/
   fonts/                         # bundled Outfit + Plus Jakarta Sans woff2

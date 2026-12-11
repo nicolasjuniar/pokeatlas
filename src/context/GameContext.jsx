@@ -1,9 +1,12 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { games, defaultGameId, supportedGames } from '../data/games/registry'
 import { data as emeraldData } from '../data/games/emerald'
+import { data as rubyData } from '../data/games/ruby'
+import { data as sapphireData } from '../data/games/sapphire'
+import pokearth from '../data/games/gen3/pokearth.json'
 
 // Add future games here; the rest of the wiki reads everything from this context.
-const gameData = { emerald: emeraldData }
+const gameData = { emerald: emeraldData, ruby: rubyData, sapphire: sapphireData }
 
 const GameContext = createContext(null)
 
@@ -22,7 +25,7 @@ export function GameProvider({ children }) {
   }, [gameId])
 
   const game = games[gameId] || games[defaultGameId]
-  const value = { game, gameId, setGameId, supportedGames, ...gameData[game.id] }
+  const value = { game, gameId, setGameId, supportedGames, pokearth, ...gameData[game.id] }
 
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>
 }

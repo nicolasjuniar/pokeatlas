@@ -105,7 +105,7 @@ export default function AttackdexDetail() {
                   ))}
                 </tbody>
               </table>
-            ) : <p className="p-5 text-xs text-emerald-100/35">No Pokémon learns this move by level-up in Emerald.</p>}
+            ) : <p className="p-5 text-xs text-emerald-100/35">No Pokémon learns this move by level-up in this version.</p>}
           </Panel>
 
           {learners.machine.length > 0 && (
@@ -129,7 +129,7 @@ export default function AttackdexDetail() {
       </div>
 
       <Callout title="Source">
-        Move data comes from the Emerald version group of the veekun/PokéAPI dataset. Effect and flag text are shown for documentation purposes.
+        Move data comes from the Generation III version groups of the veekun/PokéAPI dataset. Effect and flag text are shown for documentation purposes.
       </Callout>
     </div>
   )

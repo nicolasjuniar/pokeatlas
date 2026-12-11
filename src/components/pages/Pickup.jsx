@@ -21,7 +21,7 @@ export default function Pickup() {
         description="What a Pokémon with Pickup finds, by level in the field — and by floor inside the Battle Pyramid. Transcribed from the Emerald Pickup List." />
 
       <Callout title="Knowledge base">
-        Source: <ExternalLinkItem href={guideLinks.pickup}>Pickup List by seanolan (GameFAQs)</ExternalLinkItem>. Values apply to Pokémon Emerald.
+        Source: <ExternalLinkItem href={guideLinks.pickup}>Pickup List by seanolan (GameFAQs)</ExternalLinkItem>. Points are shared across Generation III; the Battle Pyramid section applies to Emerald.
       </Callout>
 
       <div className="flex gap-2">

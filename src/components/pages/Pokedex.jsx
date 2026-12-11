@@ -7,7 +7,7 @@ import { PageHeader, Panel, SearchInput, FilterChips, TypeBadge, PokemonSprite, 
 const PAGE_SIZE = 24
 
 export default function Pokedex() {
-  const { pokemon, hoennDex, typeColors, baseUrl } = useGame()
+  const { game, pokemon, hoennDex, typeColors, baseUrl } = useGame()
   const [params] = useSearchParams()
   const [query, setQuery] = useState(params.get('q') || '')
   const [type, setType] = useState('All')
@@ -42,7 +42,7 @@ export default function Pokedex() {
   return (
     <div className="fade-in">
       <PageHeader eyebrow="Database" title="National Pokédex" icon={Dna}
-        description="All 386 Pokémon available in Pokémon Emerald, with Generation III types, base stats, abilities and size data. Click a card for its Emerald learnset." />
+        description={`All 386 Pokémon available in ${game.name}, with Generation III types, base stats, abilities and size data. Click a card for its version-specific learnset.`} />
 
       <Panel className="mb-6 space-y-4 p-5">
         <div className="flex flex-col gap-3 sm:flex-row">
@@ -68,7 +68,7 @@ export default function Pokedex() {
         </div>
         <div className="flex items-center justify-between border-t border-emerald-400/10 pt-3 text-xs text-emerald-100/45">
           <span>Showing <strong className="text-white">{shown.length}</strong> of <strong className="text-white">{filtered.length}</strong> Pokémon</span>
-          <span className="hidden sm:inline">Emerald-specific data (version group 6)</span>
+          <span className="hidden sm:inline">Generation III · version-specific learnsets</span>
         </div>
       </Panel>
 

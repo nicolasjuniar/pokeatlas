@@ -44,7 +44,7 @@ export default function Attackdex() {
         description={`Every move available in ${game.name}, organized by Generation like Serebii's Attackdex. Select a move for its full effect, target, contest data, and learners.`} />
 
       <Callout title="Generation III rules">
-        There are {moves.length} moves in this dataset. No Fairy-type moves exist yet, and move effects follow the Emerald version group.
+        There are {moves.length} moves in this dataset. No Fairy-type moves exist yet, and move effects follow Generation III rules.
       </Callout>
 
       <Panel className="mb-6 mt-6 space-y-4 p-5">
@@ -77,7 +77,7 @@ export default function Attackdex() {
         </div>
         <div className="flex items-center justify-between border-t border-emerald-400/10 pt-3 text-xs text-emerald-100/45">
           <span>Showing <strong className="text-white">{shown.length}</strong> of <strong className="text-white">{filtered.length}</strong> moves</span>
-          <span className="hidden sm:inline">Emerald version group</span>
+          <span className="hidden sm:inline">Generation III move data</span>
         </div>
       </Panel>
 

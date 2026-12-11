@@ -2,17 +2,27 @@ import { Sparkles, CalendarDays, Gamepad2, Building2, Globe2, Users, Layers3 } f
 import { useGame } from '../../context/GameContext'
 import { PageHeader, SectionTitle, Panel, Badge, Callout, ExternalLinkItem, PokemonSprite } from '../UI'
 
-const changes = [
+const emeraldChanges = [
   ['Storyline', 'Team Aqua and Team Magma are both active, each trying to awaken Kyogre and Groudon. Rayquaza becomes the deus ex machina.'],
   ['Champion & Gyms', 'Wallace becomes the Champion of Sootopolis; Juan takes over as the Water-type Gym Leader.'],
-  ['Battle Frontier', 'Seven post-game facilities with Frontier Brains and Gold/Silver Symbols — the defining feature of Emerald.'],
+  ['Battle Frontier', 'Seven post-game facilities with Frontier Brains and Gold/Silver Symbols — introduced in Pokémon Emerald; Ruby and Sapphire only have the Battle Tower.'],
   ['Match Call', 'The PokéNav can call trainers you have already beaten and arrange rematches.'],
   ['New characters', 'Scott and Brycey join the cast, alongside more cameos from other Generation III games.'],
   ['Pokémon availability', 'Several Pokémon that were unavailable in Ruby/Sapphire can be obtained through new events and methods.'],
 ]
 
+const rsChanges = [
+  ['New mechanics', 'Abilities, Natures, Double Battles and EV/IV tuning became core battle systems.'],
+  ['Pokémon Contests', 'Five categories, four ranks, Pokéblocks and Ribbons debuted here.'],
+  ['PokéNav', 'A multi-function device for maps, condition, Trainer’s Eyes and Ribbons.'],
+  ['New Poké Balls', 'Premier, Repeat, Timer, Nest, Net, Dive and Luxury Balls were introduced.'],
+  ['135 new Pokémon', 'The National Pokédex grew to 386 species, with 202 in the Hoenn Pokédex.'],
+  ['Version exclusives', 'Ruby and Sapphire each have exclusive Pokémon; trading is required to complete the Pokédex.'],
+]
+
 export default function Overview() {
-  const { gameInfo, starters, sources, baseUrl } = useGame()
+  const { game, gameInfo, starters, sources, baseUrl } = useGame()
+  const changes = game.id === 'emerald' ? emeraldChanges : rsChanges
   const facts = [
     { label: 'Platform', value: gameInfo.platform, icon: Gamepad2 },
     { label: 'Developer', value: gameInfo.developer, icon: Building2 },
@@ -55,7 +65,7 @@ export default function Overview() {
           </div>
 
           <div>
-            <SectionTitle title="What Changed from Ruby & Sapphire" icon={Sparkles} subtitle="Summarized from Bulbapedia and Serebii" />
+            <SectionTitle title={game.id === 'emerald' ? 'What Changed from Ruby & Sapphire' : 'What Ruby & Sapphire Introduced'} icon={Sparkles} subtitle="Summarized from Bulbapedia and Serebii" />
             <Panel className="divide-y divide-emerald-400/10">
               {changes.map(([t, d]) => (
                 <div key={t} className="flex gap-4 p-4">

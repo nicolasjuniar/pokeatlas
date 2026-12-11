@@ -18,6 +18,7 @@ export const data = {
   hoennDex: new Set(hoennDex),
   machines,
   hiddenItems,
+  versionExclusives: [],
   ...training,
   ...pickup,
   baseUrl: '/sprites/pokemon/',

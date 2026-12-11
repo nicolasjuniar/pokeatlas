@@ -17,7 +17,7 @@ export default function HiddenItems() {
         description="Every hidden item location in Hoenn, recovered from the GameFAQs Itemfinder FAQ. Use the Itemfinder key item or face the exact spot and press A." />
 
       <Callout title="Knowledge base">
-        Source: <ExternalLinkItem href={guideLinks.hiddenItems}>Itemfinder FAQ (GameFAQs)</ExternalLinkItem>. {hiddenItems.length} locations with hidden items are indexed.
+        Source: <ExternalLinkItem href={guideLinks.hiddenItems}>Itemfinder FAQ (GameFAQs, Emerald)</ExternalLinkItem>. {hiddenItems.length} locations are indexed; hidden-item placement can differ between versions.
       </Callout>
 
       <Panel className="p-5"><SearchInput value={query} onChange={setQuery} placeholder="Search a location or item..." /></Panel>

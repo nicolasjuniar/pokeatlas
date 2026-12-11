@@ -13,6 +13,7 @@ const AttackdexDetail = page('AttackdexDetail')
 const Abilities = page('Abilities')
 const Items = page('Items')
 const Locations = page('Locations')
+const LocationDetail = page('LocationDetail')
 const Gyms = page('Gyms')
 const Frontier = page('Frontier')
 const Contests = page('Contests')
@@ -20,6 +21,7 @@ const Training = page('Training')
 const Breeding = page('Breeding')
 const Pickup = page('Pickup')
 const HiddenItems = page('HiddenItems')
+const VersionExclusives = page('VersionExclusives')
 const Tips = page('Tips')
 const Glossary = page('Glossary')
 const Sources = page('Sources')
@@ -49,6 +51,7 @@ export default function App() {
           <Route path="abilities" element={<Abilities />} />
           <Route path="items" element={<Items />} />
           <Route path="locations" element={<Locations />} />
+          <Route path="locations/:slug" element={<LocationDetail />} />
           <Route path="gyms" element={<Gyms />} />
           <Route path="frontier" element={<Frontier />} />
           <Route path="contests" element={<Contests />} />
@@ -56,6 +59,7 @@ export default function App() {
           <Route path="breeding" element={<Breeding />} />
           <Route path="pickup" element={<Pickup />} />
           <Route path="hidden-items" element={<HiddenItems />} />
+          <Route path="exclusives" element={<VersionExclusives />} />
           <Route path="tips" element={<Tips />} />
           <Route path="glossary" element={<Glossary />} />
           <Route path="sources" element={<Sources />} />

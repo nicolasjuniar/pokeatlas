@@ -1,90 +1,76 @@
-import { useState } from 'react'
-import { MapPin, Waves, Mountain, Building2, Sparkles } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { MapPin, ExternalLink, Users, Package, Bug, ArrowRight } from 'lucide-react'
 import { useGame } from '../../context/GameContext'
-import { PageHeader, Panel, SearchInput, FilterChips, Badge, ExternalLinkItem } from '../UI'
+import { PageHeader, Panel, SearchInput, FilterChips, Badge, EmptyState, LocationMap } from '../UI'
 
-const categories = ['City', 'Route', 'Dungeon & Areas']
+const categories = ['Routes', 'Towns & Cities', 'Areas & Dungeons']
+function categoryOf(slug) {
+  if (slug.startsWith('route')) return 'Routes'
+  if (/town|city/.test(slug)) return 'Towns & Cities'
+  return 'Areas & Dungeons'
+}
 
 export default function Locations() {
-  const { cities, dungeons, routeGroups, allRoutesList } = useGame()
+  const { pokearth, game } = useGame()
   const [query, setQuery] = useState('')
   const [cat, setCat] = useState('All')
-  const q = query.trim().toLowerCase()
-  const match = (s) => !q || s.toLowerCase().includes(q)
+  const versionKey = game.id === 'emerald' ? 'emerald' : game.id
 
-  const showCities = cat === 'All' || cat === 'City'
-  const showRoutes = cat === 'All' || cat === 'Route'
-  const showDungeons = cat === 'All' || cat === 'Dungeon & Areas'
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return pokearth.filter(loc => {
+      if (cat !== 'All' && categoryOf(loc.slug) !== cat) return false
+      if (!q) return true
+      return `${loc.name} ${loc.description} ${loc.items.map(i => i.item).join(' ')} ${loc.encounters.flatMap(e => e.pokemon.map(p => p.name)).join(' ')}`.toLowerCase().includes(q)
+    })
+  }, [pokearth, query, cat])
 
   return (
-    <div className="fade-in">
+    <div className="fade-in space-y-6">
       <PageHeader eyebrow="The Hoenn Region" title="Maps & Locations" icon={MapPin}
-        description="Cities, routes (101–134), and dungeons in Hoenn. The location list is adapted from Serebii's Pokéarth; some event areas require special items or conditions." />
+        description={`99 Hoenn routes, towns, caves and event areas. Open a location to see its exits, wild Pokémon, items and trainers in ${game.name}. Data from Serebii's Pokéarth.`} />
 
-      <Panel className="mb-6 space-y-4 p-5">
-        <SearchInput value={query} onChange={setQuery} placeholder="Search a city, route, or dungeon..." />
+      <Panel className="mb-4 space-y-4 p-5">
+        <SearchInput value={query} onChange={setQuery} placeholder="Search a route, Pokémon or item..." />
         <FilterChips options={categories} value={cat} onChange={setCat} />
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-emerald-400/10 pt-3 text-xs text-emerald-100/45">
+          <span><strong className="text-white">{filtered.length}</strong> of {pokearth.length} locations</span>
+          <a href="https://www.serebii.net/pokearth/hoenn/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-emerald-300 hover:text-emerald-200">
+            Serebii Pokéarth <ExternalLink size={12} />
+          </a>
+        </div>
       </Panel>
 
-      {showCities && (
-        <section className="mb-9">
-          <div className="mb-4 flex items-center gap-2 text-sm font-bold text-white"><Building2 size={17} className="text-emerald-300" /> Cities & Towns ({cities.length})</div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {cities.filter(c => match(c[0] + c[1])).map(([name, desc, tag]) => (
-              <Panel key={name} hover className="p-4">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="font-display text-sm font-bold text-white">{name}</div>
-                  <Badge color="#34d399">{tag}</Badge>
+      {filtered.length === 0 ? <EmptyState query={query} label="locations" /> : (
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map(loc => {
+            const encounterCount = loc.encounters.filter(e => e.game === versionKey).reduce((n, e) => n + e.pokemon.length, 0)
+            return (
+              <Link key={loc.slug} to={`/locations/${loc.slug}`} className="glass glass-hover group flex items-center gap-4 rounded-2xl p-4">
+                <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border border-emerald-400/20 bg-black/30">
+                  <LocationMap src={loc.mapImage} className="h-full w-full object-cover" />
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-emerald-100/50">{desc}</p>
-              </Panel>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {showRoutes && (
-        <section className="mb-9">
-          <div className="mb-4 flex items-center gap-2 text-sm font-bold text-white"><Waves size={17} className="text-emerald-300" /> Hoenn Routes ({allRoutesList.length})</div>
-          <div className="grid gap-4 lg:grid-cols-2">
-            {routeGroups.filter(g => !q || g.label.toLowerCase().includes(q) || g.routes.some(r => match(`route ${r}`))).map(g => (
-              <Panel key={g.label} className="p-5">
-                <div className="mb-3 text-xs font-bold uppercase tracking-wider text-emerald-300/60">{g.label}</div>
-                <div className="flex flex-wrap gap-2">
-                  {g.routes.map(r => (
-                    <span key={r} className={`rounded-lg border px-2.5 py-1.5 font-display text-xs font-bold transition ${match(`route ${r}`) ? 'border-emerald-400/30 bg-emerald-400/10 text-white' : 'border-emerald-400/10 bg-black/20 text-emerald-100/40'}`}>
-                      R-{r}
-                    </span>
-                  ))}
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-display text-sm font-bold text-white group-hover:text-emerald-200">{loc.name}</span>
+                    <Badge color="#34d399">{categoryOf(loc.slug)}</Badge>
+                  </div>
+                  <div className="mt-1 truncate text-[10px] text-emerald-100/40">
+                    {Object.entries(loc.exits).map(([k, v]) => `${k}: ${v}`).join(' · ') || '—'}
+                  </div>
+                  <div className="mt-2 flex gap-3 text-[10px] font-semibold text-emerald-100/45">
+                    <span className="flex items-center gap-1"><Bug size={11} /> {encounterCount}</span>
+                    <span className="flex items-center gap-1"><Package size={11} /> {loc.items.length}</span>
+                    <span className="flex items-center gap-1"><Users size={11} /> {loc.trainerDetails?.length || 0}</span>
+                  </div>
                 </div>
-              </Panel>
-            ))}
-          </div>
-        </section>
+                <ArrowRight size={15} className="shrink-0 text-emerald-300/40 transition group-hover:translate-x-1 group-hover:text-emerald-300" />
+              </Link>
+            )
+          })}
+        </div>
       )}
-
-      {showDungeons && (
-        <section>
-          <div className="mb-4 flex items-center gap-2 text-sm font-bold text-white"><Mountain size={17} className="text-emerald-300" /> Caves, Towers & Special Areas</div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {dungeons.filter(d => match(d.join(' '))).map(([name, desc, wild]) => (
-              <Panel key={name} hover className="flex gap-3 p-4">
-                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-lime-400/10 text-lime-300"><Sparkles size={16} /></span>
-                <div>
-                  <div className="font-display text-sm font-bold text-white">{name}</div>
-                  <p className="mt-1 text-xs leading-relaxed text-emerald-100/50">{desc}</p>
-                  <p className="mt-2 text-[10px] font-semibold text-emerald-300/50">Wild: {wild}</p>
-                </div>
-              </Panel>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <div className="mt-8 rounded-xl border border-emerald-400/15 bg-emerald-400/[0.04] p-4 text-xs text-emerald-100/50">
-        Location list: <ExternalLinkItem href="https://www.serebii.net/pokearth/hoenn/">Serebii Pokéarth: Hoenn</ExternalLinkItem> and the{' '}
-        <ExternalLinkItem href="https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs">GameFAQs map archive</ExternalLinkItem> (32 maps & charts).
-      </div>
     </div>
   )
 }

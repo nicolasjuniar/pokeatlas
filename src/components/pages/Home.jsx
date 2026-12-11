@@ -9,12 +9,12 @@ import { PokemonSprite, Panel, Badge, SectionTitle } from '../UI'
 const quickLinks = [
   { to: '/pokedex', label: 'Pokédex', desc: '386 Pokémon — types, stats, abilities and learnsets', icon: Dna, color: '#34d399' },
   { to: '/story', label: 'Walkthrough', desc: '12 chapters from Littleroot to the Frontier', icon: Compass, color: '#a3e635' },
-  { to: '/gyms', label: 'Gyms & League', desc: 'Actual Emerald rosters for 8 gyms + Elite Four', icon: Trophy, color: '#fbbf24' },
+  { to: '/gyms', label: 'Gyms & League', desc: 'Version-specific rosters for 8 gyms + Elite Four', icon: Trophy, color: '#fbbf24' },
   { to: '/frontier', label: 'Battle Frontier', desc: '7 facilities and 7 Frontier Brains', icon: Swords, color: '#f472b6' },
   { to: '/attackdex', label: 'Attackdex', desc: '354 moves with effects, targets & learners', icon: Zap, color: '#facc15' },
   { to: '/locations', label: 'Maps & Locations', desc: 'Routes 101–134, cities, caves and event spots', icon: MapPin, color: '#38bdf8' },
   { to: '/training', label: 'Training & Stats', desc: 'EVs, IVs, natures & breeding rules', icon: Dumbbell, color: '#60a5fa' },
-  { to: '/items', label: 'Items & Berries', desc: '309 items with Emerald descriptions', icon: Layers3, color: '#c084fc' },
+  { to: '/items', label: 'Items & Berries', desc: 'Version-specific item descriptions', icon: Layers3, color: '#c084fc' },
 ]
 
 export default function Home() {
@@ -40,7 +40,7 @@ export default function Home() {
             </div>
             <h1 className="font-display text-5xl font-black leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-7xl">
               POKÉ<span className="gradient-text">ATLAS</span>
-              <span className="mt-2 block text-[0.42em] font-extrabold tracking-[0.35em] text-emerald-100/60">{game.edition.toUpperCase()}</span>
+              <span className="mt-2 block text-[0.42em] font-extrabold tracking-[0.28em] text-emerald-100/60">{game.name.toUpperCase()}</span>
             </h1>
             <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-emerald-100/65 sm:text-base">
               One atlas for the whole of Hoenn. Generation III Pokédex, Attackdex, abilities, items, gyms,
@@ -70,7 +70,7 @@ export default function Home() {
             </div>
             <div className="pulse-ring absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full border border-emerald-400/30" />
             <div className="animate-float absolute left-1/2 top-1/2 w-[300px] -translate-x-1/2 -translate-y-1/2 sm:w-[380px]">
-              <img src={`${baseUrl}official/384.png`} alt={gameInfo.boxLegend}
+              <img src={`${baseUrl}official/${game.boxArtId}.png`} alt={gameInfo.boxLegend}
                 className="h-full w-full object-contain drop-shadow-[0_20px_35px_rgba(52,211,153,0.45)]" />
             </div>
             <div className="animate-float-slow absolute left-0 top-6 hidden rounded-xl border border-emerald-400/25 wiki-float bg-[#061710]/90 px-3 py-2 backdrop-blur sm:block">
@@ -179,7 +179,7 @@ export default function Home() {
       <section className="rounded-2xl border border-emerald-400/15 bg-emerald-400/[0.04] px-5 py-4 text-center">
         <p className="text-xs leading-relaxed text-emerald-100/45">
           <Gamepad2 size={13} className="mr-1.5 inline text-emerald-300" />
-          Built for Emerald fans. Every fact links back to its source on the <Link className="font-bold text-emerald-300 hover:text-emerald-200" to="/sources">Data Sources</Link> page.
+          Built for Hoenn fans. Every fact links back to its source on the <Link className="font-bold text-emerald-300 hover:text-emerald-200" to="/sources">Data Sources</Link> page.
         </p>
       </section>
     </div>

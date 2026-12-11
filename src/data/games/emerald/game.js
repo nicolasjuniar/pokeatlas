@@ -393,6 +393,7 @@ export const navGroups = [
     { path: '/gyms', label: 'Gyms & Elite Four', icon: 'Trophy' },
     { path: '/frontier', label: 'Battle Frontier', icon: 'Swords' },
     { path: '/contests', label: 'Pokémon Contests', icon: 'Sparkles' },
+    { path: '/exclusives', label: 'Version Exclusives', icon: 'Layers3' },
   ] },
   { label: 'TRAINING & SIDE CONTENT', items: [
     { path: '/training', label: 'Training & Stats', icon: 'Dumbbell' },

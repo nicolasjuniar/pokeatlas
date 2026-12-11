@@ -8,7 +8,7 @@ const PAGE_SIZE = 24
 const pockets = ['Poké Balls', 'Items', 'Key Items', 'TMs & HMs', 'Berries', 'Battle Items', 'Mail', 'Other']
 
 export default function Items() {
-  const { items } = useGame()
+  const { game, items } = useGame()
   const [params] = useSearchParams()
   const [query, setQuery] = useState(params.get('q') || '')
   const [pocket, setPocket] = useState('All')
@@ -29,8 +29,8 @@ export default function Items() {
 
   return (
     <div className="fade-in">
-      <PageHeader eyebrow="Database" title="Emerald Items & Berries" icon={Package}
-        description="309 items with descriptions specific to Emerald — from Poké Balls and TMs/HMs to Berries and key story items. Descriptions come straight from the Emerald version data." />
+      <PageHeader eyebrow="Database" title="Items & Berries" icon={Package}
+        description={`${items.length} items described in ${game.name} — from Poké Balls and TMs/HMs to Berries and key story items. Descriptions come from this game’s version data.`} />
 
       <Panel className="mb-6 space-y-4 p-5">
         <SearchInput value={query} onChange={setQuery} placeholder="Search an item or its effect..." />

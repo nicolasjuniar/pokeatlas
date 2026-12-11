@@ -3,7 +3,7 @@ import { useGame } from '../../context/GameContext'
 import { PageHeader, Panel, Badge, SectionTitle, Callout, ExternalLinkItem } from '../UI'
 
 export default function Sources() {
-  const { sources } = useGame()
+  const { game, sources } = useGame()
   return (
     <div className="fade-in">
       <PageHeader eyebrow="About the Wiki" title="Data Sources & Attribution" icon={ShieldCheck}
@@ -14,7 +14,7 @@ export default function Sources() {
       </Callout>
 
       <div className="mt-8">
-        <SectionTitle title="Four Primary Sources" subtitle="All data is scoped to Pokémon Emerald" icon={ExternalLink} />
+        <SectionTitle title="Four Primary Sources" subtitle={`All data is scoped to ${game.name}`} icon={ExternalLink} />
         <div className="grid gap-4 sm:grid-cols-2">
           {sources.map(s => (
             <Panel key={s.name} hover className="relative overflow-hidden p-6">
@@ -39,7 +39,7 @@ export default function Sources() {
         <Panel className="p-6">
           <div className="font-display text-base font-bold text-white">How the data was compiled</div>
           <ul className="mt-4 space-y-3 text-xs leading-relaxed text-emerald-100/60">
-            <li>▸ <strong className="text-white">GameFAQs</strong> — guide and map listings from the Emerald FAQ page, including author, version, size, year, and recommendation badges.</li>
+            <li>▸ <strong className="text-white">GameFAQs</strong> — guide archive for this version, mined for training, breeding, Pickup and hidden-item knowledge rather than displayed as a separate section.</li>
             <li>▸ <strong className="text-white">Serebii</strong> — Gym Leader and Elite Four teams, Battle Frontier facilities and Brains, and the Hoenn Pokéarth.</li>
             <li>▸ <strong className="text-white">Bulbapedia</strong> — upper version classification, release dates, and story synopsis.</li>
             <li>▸ <strong className="text-white">veekun / PokéAPI</strong> — version-group-specific <code className="rounded bg-black/30 px-1">emerald</code> data for 386 Pokémon, 354 moves, 76 abilities, 309 items, and learnsets.</li>

@@ -11,7 +11,7 @@ export default function Tips() {
   return (
     <div className="fade-in">
       <PageHeader eyebrow="Guides" title="Hoenn Tips & Tricks" icon={Lightbulb}
-        description="Answers to the most common Emerald questions: EV training, legendaries, contests, the cloning glitch, and changes from Ruby/Sapphire." />
+        description="Answers to the most common Generation III Hoenn questions: EV training, legendaries, contests, the cloning glitch, and version differences." />
 
       <div className="grid gap-6 lg:grid-cols-[1.1fr_.9fr]">
         <div>
@@ -80,7 +80,7 @@ export default function Tips() {
           </div>
 
           <Callout title="Caution" tone="amber" icon={AlertTriangle}>
-            Emerald's cloning glitch can corrupt the internal clock and stop Berries from growing. Back up your save before trying it.
+            The cloning glitch can corrupt the internal clock and stop Berries from growing. Back up your save before trying it.
           </Callout>
         </div>
       </div>

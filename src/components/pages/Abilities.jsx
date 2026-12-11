@@ -20,7 +20,7 @@ export default function Abilities() {
   return (
     <div className="fade-in">
       <PageHeader eyebrow="Database" title="Generation III Abilities" icon={Star}
-        description="All 76 abilities available in Pokémon Emerald. Hidden Abilities did not exist yet — each Pokémon has at most two abilities." />
+        description="All 76 abilities available in Generation III. Hidden Abilities did not exist yet — each Pokémon has at most two abilities." />
 
       <Panel className="mb-6 p-5"><SearchInput value={query} onChange={setQuery} placeholder="Search an ability or its effect..." />
         <div className="mt-3 text-xs text-emerald-100/45"><strong className="text-white">{filtered.length}</strong> abilities found</div>

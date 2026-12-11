@@ -22,7 +22,7 @@ function Logo({ compact = false, game }) {
           <div className="font-display text-[17px] font-extrabold tracking-wide text-white">
             POKÉ<span className="gradient-text">ATLAS</span>
           </div>
-          <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-100/40">{game.edition} · {game.region}</div>
+          <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-100/40">{game.shortName} · Generation {game.generation}</div>
         </div>
       )}
     </div>
@@ -143,7 +143,7 @@ function SearchModal({ open, onClose, data }) {
 export default function Layout() {
   const data = useGame()
   const { theme, toggleTheme } = useTheme()
-  const { game, pageTitles, supportedGames, navGroups } = data
+  const { game, gameId, setGameId, pageTitles, supportedGames, navGroups } = data
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const location = useLocation()
@@ -160,7 +160,8 @@ export default function Layout() {
 
   const current = pageTitles[location.pathname]
     || (location.pathname.startsWith('/pokedex/') ? 'Pokédex Entry'
-      : location.pathname.startsWith('/attackdex/') ? 'Attackdex' : 'PokéAtlas')
+      : location.pathname.startsWith('/attackdex/') ? 'Attackdex'
+        : location.pathname.startsWith('/locations/') ? 'Location' : 'PokéAtlas')
 
   return (
     <div className="app-bg min-h-screen">
@@ -192,9 +193,13 @@ export default function Layout() {
                 className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-400/[0.06] text-emerald-300 transition hover:border-emerald-400/50 hover:bg-emerald-400/15">
                 {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
               </button>
-              <span className="hidden items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300 md:flex">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Gen {game.generation} · {game.shortName}
-              </span>
+              <label className="hidden items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300 md:flex">
+                <span className="h-1.5 w-1.5 rounded-full" style={{ background: game.accent }} />
+                <select value={gameId} onChange={e => setGameId(e.target.value)}
+                  className="cursor-pointer bg-transparent pr-1 text-[10px] font-bold uppercase tracking-wider text-white outline-none">
+                  {supportedGames.map(g => <option key={g.id} value={g.id} className="bg-[#061710] text-white">{g.shortName}</option>)}
+                </select>
+              </label>
               <button onClick={() => setSearchOpen(true)}
                 className="group flex items-center gap-2 rounded-xl border border-emerald-400/15 bg-emerald-400/[0.04] px-3 py-2 text-xs font-medium text-emerald-100/50 transition hover:border-emerald-400/40 hover:text-white">
                 <Search size={15} />

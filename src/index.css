@@ -179,8 +179,8 @@ body {
   tab-size: 4;
 }
 .shine::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.13) 48%, transparent 62%);
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.07) 48%, transparent 62%);
   transform: translateX(-120%); transition: transform .6s;
 }
 .shine:hover::after { transform: translateX(120%); }

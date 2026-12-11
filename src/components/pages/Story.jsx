@@ -4,12 +4,15 @@ import { useGame } from '../../context/GameContext'
 import { PageHeader, SectionTitle, Panel, Callout, ExternalLinkItem } from '../UI'
 
 export default function Story() {
-  const { storyChapters } = useGame()
+  const { game, storyChapters } = useGame()
+  const synopsisUrl = game.id === 'emerald'
+    ? 'https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Emerald_Version'
+    : 'https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Ruby_and_Sapphire_Versions'
   const [open, setOpen] = useState(1)
   return (
     <div className="fade-in">
       <PageHeader eyebrow="Walkthrough" title="Adventure in Hoenn" icon={Map}
-        description="An Emerald story summary from the moving truck in Littleroot to the credits and Battle Frontier. Compiled from the Bulbapedia synopsis and Serebii's plot notes." />
+        description={`A story summary for ${game.name}, from Littleroot to the credits and post-game. Compiled from the Bulbapedia synopsis and Serebii's version notes.`} />
 
       <Callout title="Note" tone="amber">
         This is a narrative summary, not a 700KB walkthrough transcript. For full step-by-step guidance, visit{' '}
@@ -52,7 +55,7 @@ export default function Story() {
 
       <div className="mt-10 flex flex-wrap gap-3">
         <ExternalLinkItem href="https://serebii.net/emerald/story.shtml" className="rounded-xl border border-emerald-400/20 px-4 py-2.5">Legendary plot at Serebii <ArrowUpRight size={13} className="ml-1 inline" /></ExternalLinkItem>
-        <ExternalLinkItem href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Emerald_Version" className="rounded-xl border border-emerald-400/20 px-4 py-2.5">Sinopsis Bulbapedia <ArrowUpRight size={13} className="ml-1 inline" /></ExternalLinkItem>
+        <ExternalLinkItem href={synopsisUrl} className="rounded-xl border border-emerald-400/20 px-4 py-2.5">Bulbapedia synopsis <ArrowUpRight size={13} className="ml-1 inline" /></ExternalLinkItem>
       </div>
     </div>
   )

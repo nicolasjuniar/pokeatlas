@@ -159,6 +159,13 @@ export function PokemonSprite({ id, name, official = false, className = '', base
   )
 }
 
+export function LocationMap({ src, alt = '', className = '' }) {
+  const fallback = '/pokearth/maps/unavailable.svg'
+  const [url, setUrl] = useState(src || fallback)
+  useEffect(() => setUrl(src || fallback), [src])
+  return <img src={url} alt={alt} onError={() => setUrl(fallback)} className={className} />
+}
+
 export function StatBar({ label, value, max = 255, color = '#34d399' }) {
   const pct = Math.min(100, (value / max) * 100)
   return (

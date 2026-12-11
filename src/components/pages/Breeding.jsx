@@ -21,7 +21,7 @@ export default function Breeding() {
   return (
     <div className="fade-in space-y-8">
       <PageHeader eyebrow="Breeding" title="Egg Groups & Egg Moves" icon={Egg}
-        description="How inheritance works in Emerald, plus a searchable Egg Group index for all 386 Pokémon. Compiled from the GameFAQs breeding and egg-move guides." />
+        description="How inheritance works in Generation III, plus a searchable Egg Group index for all 386 Pokémon. Compiled from the GameFAQs breeding and egg-move guides." />
 
       <Callout title="Knowledge base">
         Rules distilled from <ExternalLinkItem href={guideLinks.breeding}>Breeding/Training FAQ</ExternalLinkItem>,{' '}
@@ -44,7 +44,7 @@ export default function Breeding() {
           <Panel className="mt-4 p-5">
             <div className="text-sm font-bold text-white">Egg Moves on each Pokémon</div>
             <p className="mt-2 text-xs leading-relaxed text-emerald-100/55">
-              Every Pokémon detail page has an <strong className="text-white">Egg Moves</strong> table with the exact moves it can inherit in Emerald.
+              Every Pokémon detail page has an <strong className="text-white">Egg Moves</strong> table with the exact moves it can inherit in this game’s version.
               Move names link straight to the Attackdex.
             </p>
           </Panel>

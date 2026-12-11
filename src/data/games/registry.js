@@ -1,18 +1,42 @@
-// One registry for every game the wiki can host. Only Emerald has a dataset today;
-// adding another title means dropping a folder in ./games and registering it here.
+// Every game supported by PokéAtlas. Add a folder in ./games and register it here.
 export const games = {
   emerald: {
     id: 'emerald',
     name: 'Pokémon Emerald Version',
     shortName: 'Emerald',
-    edition: 'Emerald Edition',
-    tagline: 'The Ultimate Hoenn Compendium',
     generation: 3,
     region: 'Hoenn',
     platform: 'Game Boy Advance',
     releaseYear: 2005,
+    boxArtId: 384,
     accent: '#34d399',
     accentAlt: '#a3e635',
+    status: 'supported',
+  },
+  ruby: {
+    id: 'ruby',
+    name: 'Pokémon Ruby Version',
+    shortName: 'Ruby',
+    generation: 3,
+    region: 'Hoenn',
+    platform: 'Game Boy Advance',
+    releaseYear: 2003,
+    boxArtId: 383,
+    accent: '#f87171',
+    accentAlt: '#fbbf24',
+    status: 'supported',
+  },
+  sapphire: {
+    id: 'sapphire',
+    name: 'Pokémon Sapphire Version',
+    shortName: 'Sapphire',
+    generation: 3,
+    region: 'Hoenn',
+    platform: 'Game Boy Advance',
+    releaseYear: 2003,
+    boxArtId: 382,
+    accent: '#60a5fa',
+    accentAlt: '#38bdf8',
     status: 'supported',
   },
 }

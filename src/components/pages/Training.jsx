@@ -10,7 +10,7 @@ export default function Training() {
         description="How Generation III really calculates stats, and how to train a Pokémon deliberately. Distilled from the GameFAQs breeding and mechanics guides." />
 
       <Callout title="Knowledge base">
-        These rules were extracted from community guides and checked against the Emerald dataset. Original guides:{' '}
+        These rules were extracted from community guides and checked against the Generation III dataset. Original guides:{' '}
         <ExternalLinkItem href={guideLinks.breeding}>Breeding/Training FAQ</ExternalLinkItem> and{' '}
         <ExternalLinkItem href={guideLinks.mechanics}>Game Mechanics FAQ</ExternalLinkItem>.
       </Callout>
