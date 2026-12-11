@@ -7,7 +7,7 @@ import { PageHeader, Panel, SearchInput, FilterChips, TypeBadge, PokemonSprite, 
 const PAGE_SIZE = 24
 
 export default function Pokedex() {
-  const { game, pokemon, hoennDex, typeColors, baseUrl } = useGame()
+  const { pokemon, hoennDex, typeColors, baseUrl } = useGame()
   const [params] = useSearchParams()
   const [query, setQuery] = useState(params.get('q') || '')
   const [type, setType] = useState('All')
@@ -42,7 +42,7 @@ export default function Pokedex() {
   return (
     <div className="fade-in">
       <PageHeader eyebrow="Database" title="National Pokédex" icon={Dna}
-        description={`All 386 Pokémon available in ${game.name}, with Generation III types, base stats, abilities and size data. Click a card for its version-specific learnset.`} />
+        description="All 386 Pokémon of the Generation III Hoenn games, with types, base stats, abilities and size data. Click a card for its version-specific learnset." />
 
       <Panel className="mb-6 space-y-4 p-5">
         <div className="flex flex-col gap-3 sm:flex-row">

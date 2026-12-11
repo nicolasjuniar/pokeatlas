@@ -1,23 +1,33 @@
 import { useState } from 'react'
 import { Map, ChevronDown, Lightbulb, ArrowUpRight } from 'lucide-react'
 import { useGame } from '../../context/GameContext'
-import { PageHeader, SectionTitle, Panel, Callout, ExternalLinkItem } from '../UI'
+import { PageHeader, SectionTitle, Panel, Callout, ExternalLinkItem, ScopeBadge } from '../UI'
 
 export default function Story() {
-  const { game, storyChapters } = useGame()
-  const synopsisUrl = game.id === 'emerald'
-    ? 'https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Emerald_Version'
-    : 'https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Ruby_and_Sapphire_Versions'
+  const { storyChapters } = useGame()
   const [open, setOpen] = useState(1)
   return (
     <div className="fade-in">
       <PageHeader eyebrow="Walkthrough" title="Adventure in Hoenn" icon={Map}
-        description={`A story summary for ${game.name}, from Littleroot to the credits and post-game. Compiled from the Bulbapedia synopsis and Serebii's version notes.`} />
+        description="A narrative summary of the Hoenn journey with version-specific differences called out. Compiled from Bulbapedia and Serebii."
+        right={<div className="hidden shrink-0 sm:block"><ScopeBadge scope="emerald" /></div>} />
 
       <Callout title="Note" tone="amber">
-        This is a narrative summary, not a 700KB walkthrough transcript. For full step-by-step guidance, visit{' '}
-        <ExternalLinkItem href="https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/63204">KeyBlade999's guide at GameFAQs</ExternalLinkItem>.
+        This is a narrative summary, not a full walkthrough transcript. The chapters below follow Pokémon Emerald; Ruby & Sapphire differences are listed right under this note.
       </Callout>
+
+      <Panel className="mt-4 p-5">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-sm font-bold text-white">Version differences</span>
+          <ScopeBadge scope="ruby-sapphire" />
+        </div>
+        <ul className="mt-3 space-y-2 text-xs leading-relaxed text-emerald-100/60">
+          <li>▸ Ruby features Team Magma and Groudon; Sapphire features Team Aqua and Kyogre. Emerald features both teams and Rayquaza.</li>
+          <li>▸ Ruby/Sapphire's Champion is Steven (Steel); Emerald's Champion is Wallace (Water), while Juan leads the Sootopolis Gym.</li>
+          <li>▸ Ruby/Sapphire end with the Battle Tower; Emerald adds the seven-facility Battle Frontier.</li>
+          <li>▸ The roaming Eon Pokémon differs: Latios in Sapphire, Latias in Ruby; Emerald can encounter one after the credits.</li>
+        </ul>
+      </Panel>
 
       <div className="mt-8">
         <SectionTitle title="12 Story Chapters" subtitle="Click a chapter to expand details and tips" icon={Map} />
@@ -55,7 +65,8 @@ export default function Story() {
 
       <div className="mt-10 flex flex-wrap gap-3">
         <ExternalLinkItem href="https://serebii.net/emerald/story.shtml" className="rounded-xl border border-emerald-400/20 px-4 py-2.5">Legendary plot at Serebii <ArrowUpRight size={13} className="ml-1 inline" /></ExternalLinkItem>
-        <ExternalLinkItem href={synopsisUrl} className="rounded-xl border border-emerald-400/20 px-4 py-2.5">Bulbapedia synopsis <ArrowUpRight size={13} className="ml-1 inline" /></ExternalLinkItem>
+        <ExternalLinkItem href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Emerald_Version" className="rounded-xl border border-emerald-400/20 px-4 py-2.5">Emerald synopsis <ArrowUpRight size={13} className="ml-1 inline" /></ExternalLinkItem>
+        <ExternalLinkItem href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Ruby_and_Sapphire_Versions" className="rounded-xl border border-emerald-400/20 px-4 py-2.5">Ruby & Sapphire synopsis <ArrowUpRight size={13} className="ml-1 inline" /></ExternalLinkItem>
       </div>
     </div>
   )

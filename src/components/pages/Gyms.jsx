@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Trophy, Swords, Lightbulb, ExternalLink } from 'lucide-react'
 import { useGame } from '../../context/GameContext'
-import { PageHeader, Panel, Badge, TypeBadge, ExternalLinkItem } from '../UI'
+import { PageHeader, Panel, Badge, TypeBadge, ExternalLinkItem, ScopeBadge, SectionTitle } from '../UI'
 
 function TeamTable({ team }) {
   return (
@@ -26,12 +26,13 @@ function TeamTable({ team }) {
 }
 
 export default function Gyms() {
-  const { game, gymLeaders, eliteFour, typeColors } = useGame()
+  const { gymLeaders, eliteFour, typeColors, allGames } = useGame()
   const [tab, setTab] = useState('Gym Leaders')
   return (
     <div className="fade-in">
       <PageHeader eyebrow="The Hoenn Region" title="Gym Leaders & Elite Four" icon={Trophy}
-        description={`The actual rosters used in ${game.name}. Gym and Elite Four data comes from Serebii.net's version-specific Hoenn pages.`} />
+        description="Version-specific rosters, movesets and held items from Serebii's Hoenn pages. Exclusive differences are labeled below."
+        right={<div className="hidden shrink-0 sm:block"><ScopeBadge scope="emerald" /></div>} />
 
       <div className="mb-6 flex gap-2">
         {['Gym Leaders', 'Elite Four'].map(t => (
@@ -93,9 +94,33 @@ export default function Gyms() {
         </div>
       )}
 
+      <div className="mt-10">
+        <SectionTitle title="Ruby & Sapphire rosters" subtitle="The paired versions use different teams and a different Champion" icon={Trophy}
+          right={<ScopeBadge scope="ruby-sapphire" />} />
+        <Panel className="overflow-hidden">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-emerald-400/[0.06] text-[10px] uppercase tracking-wider text-emerald-100/40">
+              <tr><th className="px-4 py-3">Gym</th><th className="px-4 py-3">Leader</th><th className="px-4 py-3">Team levels</th></tr>
+            </thead>
+            <tbody className="divide-y divide-emerald-400/10">
+              {allGames.ruby.gymLeaders.map(g => (
+                <tr key={g.no} className="hover:bg-emerald-400/[0.05]">
+                  <td className="px-4 py-2 text-emerald-100/50">#{g.no}</td>
+                  <td className="px-4 py-2 font-semibold text-white">{g.name} <span className="text-emerald-100/40">· {g.city}</span></td>
+                  <td className="px-4 py-2 text-emerald-100/60">{g.team.map(p => `Lv ${p.level}`).join(', ')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="border-t border-emerald-400/10 px-4 py-3 text-xs text-emerald-100/60">
+            Champion: <strong className="text-white">Steven</strong> (Steel) — Robo, Claydol, Aggron, Cradily, Armaldo, Metagross.
+          </div>
+        </Panel>
+      </div>
+
       <div className="mt-8 flex flex-wrap gap-4 text-xs font-semibold">
-        <ExternalLinkItem href={game.id === 'emerald' ? 'https://serebii.net/emerald/gym.shtml' : 'https://www.serebii.net/rubysapphire/gyms.shtml'}>Serebii: Hoenn Gyms <ExternalLink size={12} className="inline" /></ExternalLinkItem>
-        <ExternalLinkItem href={game.id === 'emerald' ? 'https://serebii.net/emerald/elite.shtml' : 'https://www.serebii.net/rubysapphire/elitefour.shtml'}>Serebii: Hoenn Elite Four <ExternalLink size={12} className="inline" /></ExternalLinkItem>
+        <ExternalLinkItem href="https://serebii.net/emerald/gym.shtml">Serebii: Emerald Gyms <ExternalLink size={12} className="inline" /></ExternalLinkItem>
+        <ExternalLinkItem href="https://www.serebii.net/rubysapphire/gyms.shtml">Serebii: Ruby & Sapphire Gyms <ExternalLink size={12} className="inline" /></ExternalLinkItem>
         <ExternalLinkItem href="https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/39455">GameFAQs: Gym Leader Guide <ExternalLink size={12} className="inline" /></ExternalLinkItem>
       </div>
     </div>

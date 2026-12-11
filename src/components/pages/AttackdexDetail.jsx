@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { ArrowLeft, Zap, Crosshair, Target, Sparkles, Trophy, ExternalLink, Layers3 } from 'lucide-react'
 import { useGame } from '../../context/GameContext'
-import { Panel, Badge, TypeBadge, PokemonSprite, SectionTitle, PageHeader, ExternalLinkItem, Callout } from '../UI'
+import { Panel, Badge, TypeBadge, PokemonSprite, SectionTitle, PageHeader, ExternalLinkItem, Callout, ScopeBadge } from '../UI'
 
 function StatBox({ icon: Icon, label, value, color = '#34d399' }) {
   return (
@@ -83,7 +83,7 @@ export default function AttackdexDetail() {
         </div>
 
         <div>
-          <SectionTitle title="Learned by Level-Up" subtitle={`${learners.level.length} Pokémon`} icon={Sparkles} />
+          <SectionTitle title="Learned by Level-Up" subtitle={`${learners.level.length} Pokémon`} icon={Sparkles} right={<ScopeBadge scope="emerald" />} />
           <Panel className="max-h-[420px] overflow-auto">
             {learners.level.length ? (
               <table className="w-full text-left text-xs">
@@ -110,7 +110,7 @@ export default function AttackdexDetail() {
 
           {learners.machine.length > 0 && (
             <Panel className="mt-4 p-5">
-              <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-200/70"><Trophy size={14} /> TM / HM compatibility ({learners.machine.length})</div>
+              <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-200/70"><Trophy size={14} /> TM / HM compatibility ({learners.machine.length}) <ScopeBadge scope="emerald" /></div>
               <div className="flex flex-wrap gap-1.5">
                 {learners.machine.map(p => (
                   <Link key={p.id} to={`/pokedex/${p.id}`} className="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/15 bg-black/20 px-2 py-1 text-[11px] text-emerald-100/70 transition hover:border-emerald-400/40 hover:text-white">

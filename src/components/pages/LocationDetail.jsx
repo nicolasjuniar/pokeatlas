@@ -2,19 +2,29 @@ import { useMemo } from 'react'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { ArrowLeft, MapPin, Bug, Package, Users, Swords, Shield } from 'lucide-react'
 import { useGame } from '../../context/GameContext'
-import { PageHeader, SectionTitle, Panel, Badge, TypeBadge, LocationMap } from '../UI'
+import { PageHeader, SectionTitle, Panel, Badge, TypeBadge, LocationMap, ScopeBadge } from '../UI'
 
 export default function LocationDetail() {
   const { slug } = useParams()
-  const { pokearth, game, pokemon } = useGame()
+  const { pokearth, pokemon } = useGame()
   const loc = pokearth.find(l => l.slug === slug)
   const nameToId = useMemo(() => Object.fromEntries(pokemon.map(p => [p.name.toLowerCase(), p.id])), [pokemon])
 
   if (!loc) return <Navigate to="/locations" replace />
 
-  const versionKey = game.id === 'emerald' ? 'emerald' : game.id
-  const encounters = loc.encounters.filter(e => e.game === versionKey || e.game === 'ruby-sapphire')
-  const methods = [...new Set(encounters.map(e => e.method))]
+  const sig = (list) => JSON.stringify(list.map(e => [e.method, e.pokemon.map(p => [p.name, p.rate, p.level])]))
+  const ruby = loc.encounters.filter(e => e.game === 'ruby')
+  const sapphire = loc.encounters.filter(e => e.game === 'sapphire')
+  const emerald = loc.encounters.filter(e => e.game === 'emerald')
+  const groups = []
+  if (emerald.length) groups.push({ scope: 'emerald', encounters: emerald })
+  if (ruby.length || sapphire.length) {
+    if (sig(ruby) === sig(sapphire)) groups.push({ scope: 'ruby-sapphire', encounters: ruby })
+    else {
+      if (ruby.length) groups.push({ scope: 'ruby', encounters: ruby })
+      if (sapphire.length) groups.push({ scope: 'sapphire', encounters: sapphire })
+    }
+  }
   const trainers = loc.trainerDetails || []
 
   return (
@@ -22,8 +32,7 @@ export default function LocationDetail() {
       <Link to="/locations" className="inline-flex items-center gap-2 text-xs font-bold text-emerald-300 hover:text-emerald-200"><ArrowLeft size={14} /> All locations</Link>
 
       <PageHeader eyebrow="Pokéarth · Hoenn" title={loc.name} icon={MapPin}
-        description={loc.description}
-        right={<div className="hidden shrink-0 sm:block"><Badge color="#34d399">{game.shortName}</Badge></div>} />
+        description={loc.description} />
 
       {Object.keys(loc.exits).length > 0 && (
         <Panel className="flex flex-wrap gap-2 p-4">
@@ -44,32 +53,42 @@ export default function LocationDetail() {
         <div className="space-y-7">
           {/* WILD POKEMON */}
           <div>
-            <SectionTitle title="Wild Pokémon" subtitle={`Encounters in ${game.name}`} icon={Bug} />
-            {methods.length ? (
-              <div className="space-y-3">
-                {methods.map(method => (
-                  <Panel key={method} className="overflow-hidden">
-                    <div className="border-b border-emerald-400/10 bg-emerald-400/[0.05] px-4 py-2.5 text-xs font-bold text-emerald-200">{method}</div>
-                    <div className="divide-y divide-emerald-400/10">
-                      {encounters.filter(e => e.method === method).flatMap((e, ei) => e.pokemon.map((p, i) => {
-                        const id = nameToId[p.name.toLowerCase()]
-                        const mon = id ? pokemon.find(m => m.id === id) : null
-                        return (
-                          <div key={`${ei}-${i}`} className="flex items-center gap-3 px-4 py-2.5 text-xs">
-                            {id ? (
-                              <Link to={`/pokedex/${id}`} className="w-36 shrink-0 font-semibold text-white hover:text-emerald-200">{p.name}</Link>
-                            ) : <span className="w-36 shrink-0 font-semibold text-white">{p.name}</span>}
-                            <span className="hidden w-24 shrink-0 gap-1 sm:flex">{mon?.types.map(t => <TypeBadge key={t} type={t} size="sm" />)}</span>
-                            <span className="ml-auto font-bold text-emerald-300">{p.rate}</span>
-                            <span className="w-16 shrink-0 text-right text-emerald-100/50">{p.level}</span>
-                          </div>
-                        )
-                      }))}
+            <SectionTitle title="Wild Pokémon" subtitle="Encounters grouped by version" icon={Bug} />
+            {groups.length ? (
+              <div className="space-y-5">
+                {groups.map(group => {
+                  const methods = [...new Set(group.encounters.map(e => e.method))]
+                  return (
+                    <div key={group.scope}>
+                      <div className="mb-2"><ScopeBadge scope={group.scope} /></div>
+                      <div className="space-y-3">
+                        {methods.map(method => (
+                          <Panel key={method} className="overflow-hidden">
+                            <div className="border-b border-emerald-400/10 bg-emerald-400/[0.05] px-4 py-2.5 text-xs font-bold text-emerald-200">{method}</div>
+                            <div className="divide-y divide-emerald-400/10">
+                              {group.encounters.filter(e => e.method === method).flatMap((e, ei) => e.pokemon.map((p, i) => {
+                                const id = nameToId[p.name.toLowerCase()]
+                                const mon = id ? pokemon.find(m => m.id === id) : null
+                                return (
+                                  <div key={`${ei}-${i}`} className="flex items-center gap-3 px-4 py-2.5 text-xs">
+                                    {id ? (
+                                      <Link to={`/pokedex/${id}`} className="w-36 shrink-0 font-semibold text-white hover:text-emerald-200">{p.name}</Link>
+                                    ) : <span className="w-36 shrink-0 font-semibold text-white">{p.name}</span>}
+                                    <span className="hidden w-24 shrink-0 gap-1 sm:flex">{mon?.types.map(t => <TypeBadge key={t} type={t} size="sm" />)}</span>
+                                    <span className="ml-auto font-bold text-emerald-300">{p.rate}</span>
+                                    <span className="w-16 shrink-0 text-right text-emerald-100/50">{p.level}</span>
+                                  </div>
+                                )
+                              }))}
+                            </div>
+                          </Panel>
+                        ))}
+                      </div>
                     </div>
-                  </Panel>
-                ))}
+                  )
+                })}
               </div>
-            ) : <Panel className="p-5 text-xs text-emerald-100/40">No wild Pokémon recorded for this location in this version.</Panel>}
+            ) : <Panel className="p-5 text-xs text-emerald-100/40">No wild Pokémon recorded for this location.</Panel>}
           </div>
 
           {/* ITEMS */}

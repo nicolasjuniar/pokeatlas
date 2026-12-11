@@ -21,7 +21,7 @@ Each supported game currently includes:
 - **Training & Breeding** — EV/IV rules, natures, vitamins, EV-reducing berries, Egg Groups and inheritance rules.
 - **Pickup & Hidden Items** — reward tables by level/floor and every Itemfinder location in Hoenn.
 - **Global search** (`⌘K` / `Ctrl+K`) across pages, Pokémon, moves, abilities, items and worlds.
-- **Game switcher** — use the header dropdown to switch between Emerald, Ruby and Sapphire without leaving the wiki.
+- **Unified coverage** — one wiki for Ruby, Sapphire and Emerald. There is no game toggle; version-exclusive content is labeled (e.g. “Emerald only”, “Ruby & Sapphire only”) while shared content has no label.
 - **Light & dark themes** — toggle with the sun/moon button in the header. The choice is stored in `localStorage` and applied before first paint.
 
 ---

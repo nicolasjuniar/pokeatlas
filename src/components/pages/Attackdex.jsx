@@ -41,7 +41,7 @@ export default function Attackdex() {
   return (
     <div className="fade-in">
       <PageHeader eyebrow="Database" title="Attackdex" icon={Zap}
-        description={`Every move available in ${game.name}, organized by Generation like Serebii's Attackdex. Select a move for its full effect, target, contest data, and learners.`} />
+        description="Every move of the Generation III Hoenn games, organized by generation like Serebii's Attackdex. Select a move for its effect, target, contest data and learners." />
 
       <Callout title="Generation III rules">
         There are {moves.length} moves in this dataset. No Fairy-type moves exist yet, and move effects follow Generation III rules.

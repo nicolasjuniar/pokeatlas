@@ -12,10 +12,9 @@ function categoryOf(slug) {
 }
 
 export default function Locations() {
-  const { pokearth, game } = useGame()
+  const { pokearth } = useGame()
   const [query, setQuery] = useState('')
   const [cat, setCat] = useState('All')
-  const versionKey = game.id === 'emerald' ? 'emerald' : game.id
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -29,7 +28,7 @@ export default function Locations() {
   return (
     <div className="fade-in space-y-6">
       <PageHeader eyebrow="The Hoenn Region" title="Maps & Locations" icon={MapPin}
-        description={`99 Hoenn routes, towns, caves and event areas. Open a location to see its exits, wild Pokémon, items and trainers in ${game.name}. Data from Serebii's Pokéarth.`} />
+        description="99 Hoenn routes, towns, caves and event areas. Open a location for exits, version-labeled wild Pokémon, items and trainers. Data from Serebii's Pokéarth." />
 
       <Panel className="mb-4 space-y-4 p-5">
         <SearchInput value={query} onChange={setQuery} placeholder="Search a route, Pokémon or item..." />
@@ -45,7 +44,7 @@ export default function Locations() {
       {filtered.length === 0 ? <EmptyState query={query} label="locations" /> : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map(loc => {
-            const encounterCount = loc.encounters.filter(e => e.game === versionKey).reduce((n, e) => n + e.pokemon.length, 0)
+            const encounterCount = loc.encounters.reduce((n, e) => n + e.pokemon.length, 0)
             return (
               <Link key={loc.slug} to={`/locations/${loc.slug}`} className="glass glass-hover group flex items-center gap-4 rounded-2xl p-4">
                 <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border border-emerald-400/20 bg-black/30">

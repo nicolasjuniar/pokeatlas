@@ -159,6 +159,19 @@ export function PokemonSprite({ id, name, official = false, className = '', base
   )
 }
 
+// Only render a label for version-exclusive content; shared content stays unlabeled.
+export function ScopeBadge({ scope, className = '' }) {
+  if (!scope || scope === 'all') return null
+  const labels = {
+    emerald: { text: 'Emerald only', color: '#34d399' },
+    ruby: { text: 'Ruby only', color: '#f87171' },
+    sapphire: { text: 'Sapphire only', color: '#60a5fa' },
+    'ruby-sapphire': { text: 'Ruby & Sapphire only', color: '#fbbf24' },
+  }
+  const item = labels[scope] || { text: scope, color: '#a78bfa' }
+  return <Badge color={item.color} className={className}>{item.text}</Badge>
+}
+
 export function LocationMap({ src, alt = '', className = '' }) {
   const fallback = '/pokearth/maps/unavailable.svg'
   const [url, setUrl] = useState(src || fallback)

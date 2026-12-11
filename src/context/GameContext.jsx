@@ -25,7 +25,7 @@ export function GameProvider({ children }) {
   }, [gameId])
 
   const game = games[gameId] || games[defaultGameId]
-  const value = { game, gameId, setGameId, supportedGames, pokearth, ...gameData[game.id] }
+  const value = { game, gameId, setGameId, supportedGames, allGames: gameData, pokearth, ...gameData[game.id] }
 
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>
 }

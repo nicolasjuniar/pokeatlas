@@ -1,6 +1,6 @@
 import { Sparkles, CalendarDays, Gamepad2, Building2, Globe2, Users, Layers3 } from 'lucide-react'
 import { useGame } from '../../context/GameContext'
-import { PageHeader, SectionTitle, Panel, Badge, Callout, ExternalLinkItem, PokemonSprite } from '../UI'
+import { PageHeader, SectionTitle, Panel, Badge, Callout, ExternalLinkItem, PokemonSprite, ScopeBadge } from '../UI'
 
 const emeraldChanges = [
   ['Storyline', 'Team Aqua and Team Magma are both active, each trying to awaken Kyogre and Groudon. Rayquaza becomes the deus ex machina.'],
@@ -21,8 +21,7 @@ const rsChanges = [
 ]
 
 export default function Overview() {
-  const { game, gameInfo, starters, sources, baseUrl } = useGame()
-  const changes = game.id === 'emerald' ? emeraldChanges : rsChanges
+  const { gameInfo, starters, sources, baseUrl } = useGame()
   const facts = [
     { label: 'Platform', value: gameInfo.platform, icon: Gamepad2 },
     { label: 'Developer', value: gameInfo.developer, icon: Building2 },
@@ -64,16 +63,31 @@ export default function Overview() {
             </div>
           </div>
 
-          <div>
-            <SectionTitle title={game.id === 'emerald' ? 'What Changed from Ruby & Sapphire' : 'What Ruby & Sapphire Introduced'} icon={Sparkles} subtitle="Summarized from Bulbapedia and Serebii" />
-            <Panel className="divide-y divide-emerald-400/10">
-              {changes.map(([t, d]) => (
-                <div key={t} className="flex gap-4 p-4">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-lime-400" />
-                  <div><div className="text-sm font-bold text-white">{t}</div><p className="mt-1 text-xs leading-relaxed text-emerald-100/50">{d}</p></div>
-                </div>
-              ))}
-            </Panel>
+          <div className="space-y-6">
+            <div>
+              <SectionTitle title="What Ruby & Sapphire Introduced" icon={Sparkles} subtitle="Summarized from Bulbapedia and Serebii"
+                right={<ScopeBadge scope="ruby-sapphire" />} />
+              <Panel className="divide-y divide-emerald-400/10">
+                {rsChanges.map(([t, d]) => (
+                  <div key={t} className="flex gap-4 p-4">
+                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-lime-400" />
+                    <div><div className="text-sm font-bold text-white">{t}</div><p className="mt-1 text-xs leading-relaxed text-emerald-100/50">{d}</p></div>
+                  </div>
+                ))}
+              </Panel>
+            </div>
+            <div>
+              <SectionTitle title="What Emerald Changed" icon={Sparkles} subtitle="The upper version's additions"
+                right={<ScopeBadge scope="emerald" />} />
+              <Panel className="divide-y divide-emerald-400/10">
+                {emeraldChanges.map(([t, d]) => (
+                  <div key={t} className="flex gap-4 p-4">
+                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
+                    <div><div className="text-sm font-bold text-white">{t}</div><p className="mt-1 text-xs leading-relaxed text-emerald-100/50">{d}</p></div>
+                  </div>
+                ))}
+              </Panel>
+            </div>
           </div>
         </div>
 

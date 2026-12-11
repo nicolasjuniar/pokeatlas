@@ -2,27 +2,37 @@ import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Package, Coins } from 'lucide-react'
 import { useGame } from '../../context/GameContext'
-import { PageHeader, Panel, SearchInput, FilterChips, Pagination, EmptyState } from '../UI'
+import { PageHeader, Panel, SearchInput, FilterChips, Pagination, EmptyState, ScopeBadge } from '../UI'
 
 const PAGE_SIZE = 24
 const pockets = ['Poké Balls', 'Items', 'Key Items', 'TMs & HMs', 'Berries', 'Battle Items', 'Mail', 'Other']
 
 export default function Items() {
-  const { game, items } = useGame()
+  const { items, allGames } = useGame()
   const [params] = useSearchParams()
   const [query, setQuery] = useState(params.get('q') || '')
   const [pocket, setPocket] = useState('All')
   const [page, setPage] = useState(1)
   useEffect(() => setPage(1), [query, pocket])
 
+  const allItems = useMemo(() => {
+    const rs = allGames.ruby.items
+    const rsIds = new Set(rs.map(i => i.id))
+    const emIds = new Set(items.map(i => i.id))
+    return [
+      ...items.map(i => ({ ...i, scope: rsIds.has(i.id) ? 'all' : 'emerald' })),
+      ...rs.filter(i => !emIds.has(i.id)).map(i => ({ ...i, scope: 'ruby-sapphire' })),
+    ].sort((a, b) => a.id - b.id)
+  }, [items, allGames])
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return items.filter(i => {
+    return allItems.filter(i => {
       if (q && !`${i.name} ${i.slug} ${i.description}`.toLowerCase().includes(q)) return false
       if (pocket !== 'All' && i.pocket !== pocket) return false
       return true
     })
-  }, [query, pocket, items])
+  }, [query, pocket, allItems])
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
   const shown = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
@@ -30,7 +40,7 @@ export default function Items() {
   return (
     <div className="fade-in">
       <PageHeader eyebrow="Database" title="Items & Berries" icon={Package}
-        description={`${items.length} items described in ${game.name} — from Poké Balls and TMs/HMs to Berries and key story items. Descriptions come from this game’s version data.`} />
+        description={`${items.length} items described across the Generation III games — Poké Balls, TMs/HMs, Berries and key items. Items exclusive to Emerald or to Ruby/Sapphire are labeled.`} />
 
       <Panel className="mb-6 space-y-4 p-5">
         <SearchInput value={query} onChange={setQuery} placeholder="Search an item or its effect..." />
@@ -50,7 +60,9 @@ export default function Items() {
                   <div className="text-sm font-bold text-white">{i.name}</div>
                   {i.cost > 0 && <span className="flex shrink-0 items-center gap-1 text-[10px] font-bold text-amber-300"><Coins size={11} />{i.cost}</span>}
                 </div>
-                <div className="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300/50">{i.pocket}</div>
+                <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-emerald-300/50">
+                  {i.pocket} <ScopeBadge scope={i.scope} />
+                </div>
                 <p className="mt-2 text-[11px] leading-relaxed text-emerald-100/50">{i.description}</p>
               </div>
             </Panel>

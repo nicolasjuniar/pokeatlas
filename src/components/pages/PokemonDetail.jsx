@@ -2,14 +2,14 @@ import { useMemo } from 'react'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { ArrowLeft, Swords, Shield, Sparkles, Trophy, Egg } from 'lucide-react'
 import { useGame } from '../../context/GameContext'
-import { Panel, Badge, TypeBadge, PokemonSprite, StatBar, SectionTitle, ExternalLinkItem, Callout } from '../UI'
+import { Panel, Badge, TypeBadge, PokemonSprite, StatBar, SectionTitle, ExternalLinkItem, Callout, ScopeBadge } from '../UI'
 
 const pad = n => String(n).padStart(3, '0')
 
-function MoveListPanel({ title, subtitle, rows, icon: Icon, typeColors, numberColumn = 'Source' }) {
+function MoveListPanel({ title, subtitle, rows, icon: Icon, typeColors, numberColumn = 'Source', scope }) {
   return (
     <div className="mt-5">
-      <SectionTitle title={title} subtitle={subtitle} icon={Icon} />
+      <SectionTitle title={title} subtitle={subtitle} icon={Icon} right={scope ? <ScopeBadge scope={scope} /> : null} />
       <Panel>
         {rows.length ? (
           <table className="w-full text-left text-xs">
@@ -159,7 +159,7 @@ export default function PokemonDetail() {
         {/* LEARNSET */}
         <div>
           <SectionTitle title="Learnset" subtitle="Click any move to open its Attackdex entry" icon={Swords}
-            right={<Link to="/attackdex" className="text-[11px] font-bold text-emerald-300 hover:text-emerald-200">Open Attackdex →</Link>} />
+            right={<div className="flex items-center gap-3"><ScopeBadge scope="emerald" /><Link to="/attackdex" className="text-[11px] font-bold text-emerald-300 hover:text-emerald-200">Attackdex →</Link></div>} />
           <Panel>
             <table className="w-full text-left text-xs">
               <thead className="bg-[#0a1f17] text-[10px] uppercase tracking-wider text-emerald-100/40">
@@ -182,10 +182,10 @@ export default function PokemonDetail() {
               </tbody>
             </table>
           </Panel>
-          <MoveListPanel title="TM / HM Compatibility" subtitle="Machine numbers match the in-game items" icon={Trophy} typeColors={typeColors} numberColumn="Machine"
+          <MoveListPanel title="TM / HM Compatibility" subtitle="Machine numbers match the in-game items" icon={Trophy} typeColors={typeColors} numberColumn="Machine" scope="emerald"
             rows={p.machines.map(mid => ({ source: machineLabels[mid] || 'TM/HM', m: moveById[mid] })).filter(x => x.m)} />
 
-          <MoveListPanel title="Egg Moves" subtitle="Inherited from the father via breeding" icon={Egg} typeColors={typeColors}
+          <MoveListPanel title="Egg Moves" subtitle="Inherited from the father via breeding" icon={Egg} typeColors={typeColors} scope="emerald"
             rows={(p.eggMoves || []).map(mid => ({ source: 'Egg', m: moveById[mid] })).filter(x => x.m)} />
         </div>
 

@@ -40,7 +40,7 @@ export default function Home() {
             </div>
             <h1 className="font-display text-5xl font-black leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-7xl">
               POKÉ<span className="gradient-text">ATLAS</span>
-              <span className="mt-2 block text-[0.42em] font-extrabold tracking-[0.28em] text-emerald-100/60">{game.name.toUpperCase()}</span>
+              <span className="mt-2 block text-[0.42em] font-extrabold tracking-[0.28em] text-emerald-100/60">GENERATION III · HOENN</span>
             </h1>
             <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-emerald-100/65 sm:text-base">
               One atlas for the whole of Hoenn. Generation III Pokédex, Attackdex, abilities, items, gyms,
@@ -74,7 +74,7 @@ export default function Home() {
                 className="h-full w-full object-contain drop-shadow-[0_20px_35px_rgba(52,211,153,0.45)]" />
             </div>
             <div className="animate-float-slow absolute left-0 top-6 hidden rounded-xl border border-emerald-400/25 wiki-float bg-[#061710]/90 px-3 py-2 backdrop-blur sm:block">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300/60">Mascot</div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300/60">Emerald cover</div>
               <div className="font-display text-sm font-bold text-white">{gameInfo.boxLegend}</div>
             </div>
             <div className="animate-float absolute bottom-4 right-0 hidden rounded-xl border border-lime-400/25 wiki-float bg-[#061710]/90 px-3 py-2 backdrop-blur sm:block">

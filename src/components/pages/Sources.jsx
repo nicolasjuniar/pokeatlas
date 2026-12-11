@@ -3,7 +3,7 @@ import { useGame } from '../../context/GameContext'
 import { PageHeader, Panel, Badge, SectionTitle, Callout, ExternalLinkItem } from '../UI'
 
 export default function Sources() {
-  const { game, sources } = useGame()
+  const { sources } = useGame()
   return (
     <div className="fade-in">
       <PageHeader eyebrow="About the Wiki" title="Data Sources & Attribution" icon={ShieldCheck}
@@ -14,7 +14,7 @@ export default function Sources() {
       </Callout>
 
       <div className="mt-8">
-        <SectionTitle title="Four Primary Sources" subtitle={`All data is scoped to ${game.name}`} icon={ExternalLink} />
+        <SectionTitle title="Four Primary Sources" subtitle="Covering Ruby, Sapphire and Emerald" icon={ExternalLink} />
         <div className="grid gap-4 sm:grid-cols-2">
           {sources.map(s => (
             <Panel key={s.name} hover className="relative overflow-hidden p-6">

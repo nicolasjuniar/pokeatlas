@@ -1,15 +1,17 @@
 import { Swords, Trophy, Award, Coins, ExternalLink, Sparkles } from 'lucide-react'
 import { useGame } from '../../context/GameContext'
-import { PageHeader, Panel, SectionTitle, Badge, ExternalLinkItem, Callout } from '../UI'
+import { PageHeader, Panel, SectionTitle, Badge, ExternalLinkItem, Callout, ScopeBadge } from '../UI'
 
 export default function Frontier() {
-  const { frontier, frontierNote } = useGame()
+  const { allGames } = useGame()
+  const frontier = allGames.emerald.frontier
+  const rsFrontier = allGames.ruby.frontier
+  const frontierNote = ''
   return (
     <div className="fade-in">
-      <PageHeader eyebrow="The Hoenn Region" title={frontierNote ? 'Battle Tower' : 'Battle Frontier'} icon={Swords}
-        description={frontierNote
-          ? 'Ruby and Sapphire offer the Battle Tower as their post-game battle facility. Details come from Serebii.net.'
-          : 'Seven post-game facilities, seven Frontier Brains, and Gold/Silver Symbols. Facility details, streaks, and Brain teams come from Serebii.net.'} />
+      <PageHeader eyebrow="The Hoenn Region" title="Battle Frontier" icon={Swords}
+        description="Seven post-game facilities with Frontier Brains and Symbols in Emerald. Ruby and Sapphire only have the Battle Tower — both are documented below."
+        right={<div className="hidden shrink-0 sm:block"><ScopeBadge scope="emerald" /></div>} />
 
       <Callout title="How to enter" tone="emerald">
         {frontierNote
@@ -99,10 +101,26 @@ export default function Frontier() {
         </Panel>
       </div>
 
+      <div className="mt-10">
+        <SectionTitle title="Ruby & Sapphire: Battle Tower" subtitle="No Frontier Brains or Symbols in these versions" icon={Swords}
+          right={<ScopeBadge scope="ruby-sapphire" />} />
+        <Panel className="p-6">
+          <p className="text-sm leading-relaxed text-emerald-100/65">{rsFrontier[0].mechanic}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Badge color="#34d399">{rsFrontier[0].silver}</Badge>
+            <Badge color="#fbbf24">{rsFrontier[0].gold}</Badge>
+          </div>
+          <div className="mt-4 text-[10px] font-bold uppercase tracking-wider text-emerald-100/40">Banned Pokémon</div>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {rsFrontier[0].banned.map(p => <Badge key={p} color="#94a3b8">{p}</Badge>)}
+          </div>
+        </Panel>
+      </div>
+
       <div className="mt-8 flex flex-wrap gap-4 text-xs font-semibold">
-        <ExternalLinkItem href={frontier[0].url}>Serebii: {frontierNote ? 'Battle Tower' : 'Battle Frontier'} <ExternalLink size={12} className="inline" /></ExternalLinkItem>
-        {!frontierNote && <ExternalLinkItem href="https://serebii.net/emerald/frontierleader.shtml">Serebii: Frontier Brains Trust <ExternalLink size={12} className="inline" /></ExternalLinkItem>}
-        <ExternalLinkItem href="https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs/45481">GameFAQs: Battle Frontier Guide <ExternalLink size={12} className="inline" /></ExternalLinkItem>
+        <ExternalLinkItem href={frontier[0].url}>Serebii: Emerald Battle Frontier <ExternalLink size={12} className="inline" /></ExternalLinkItem>
+        <ExternalLinkItem href={rsFrontier[0].url}>Serebii: Ruby & Sapphire Battle Tower <ExternalLink size={12} className="inline" /></ExternalLinkItem>
+        <ExternalLinkItem href="https://serebii.net/emerald/frontierleader.shtml">Serebii: Frontier Brains Trust <ExternalLink size={12} className="inline" /></ExternalLinkItem>
       </div>
     </div>
   )

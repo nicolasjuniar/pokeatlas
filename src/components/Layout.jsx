@@ -22,24 +22,24 @@ function Logo({ compact = false, game }) {
           <div className="font-display text-[17px] font-extrabold tracking-wide text-white">
             POKÉ<span className="gradient-text">ATLAS</span>
           </div>
-          <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-100/40">{game.shortName} · Generation {game.generation}</div>
+          <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-100/40">Generation {game.generation} · Hoenn</div>
         </div>
       )}
     </div>
   )
 }
 
-function SidebarContent({ onNavigate, game, navGroups, supportedGames }) {
+function SidebarContent({ onNavigate, game, navGroups }) {
   return (
     <div className="flex h-full flex-col">
       <div className="px-5 py-6"><Logo game={game} /></div>
       <div className="mx-4 mb-5 rounded-xl border border-emerald-400/15 bg-emerald-400/[0.05] px-3 py-3">
-        <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-100/35">Current game</div>
+        <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-100/35">Coverage</div>
         <div className="mt-1 flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
-          <span className="text-sm font-bold text-white">{game.shortName}</span>
+          <span className="text-sm font-bold text-white">Ruby · Sapphire · Emerald</span>
         </div>
-        <div className="mt-1 text-[10px] text-emerald-100/35">{supportedGames.length} game{supportedGames.length === 1 ? '' : 's'} supported · Gen {game.generation}</div>
+        <div className="mt-1 text-[10px] text-emerald-100/35">Generation {game.generation} · Hoenn</div>
       </div>
       <nav className="flex-1 space-y-6 overflow-y-auto px-3 pb-6">
         {navGroups.map((group) => (
@@ -143,7 +143,7 @@ function SearchModal({ open, onClose, data }) {
 export default function Layout() {
   const data = useGame()
   const { theme, toggleTheme } = useTheme()
-  const { game, gameId, setGameId, pageTitles, supportedGames, navGroups } = data
+  const { game, pageTitles, navGroups } = data
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const location = useLocation()
@@ -166,7 +166,7 @@ export default function Layout() {
   return (
     <div className="app-bg min-h-screen">
       <aside className="wiki-sidebar fixed inset-y-0 left-0 z-40 hidden w-[264px] border-r border-emerald-400/10 bg-[#061710]/90 backdrop-blur-xl lg:block">
-        <SidebarContent game={game} navGroups={navGroups} supportedGames={supportedGames} />
+        <SidebarContent game={game} navGroups={navGroups} />
       </aside>
 
       {sidebarOpen && (
@@ -174,7 +174,7 @@ export default function Layout() {
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
           <aside className="wiki-drawer absolute inset-y-0 left-0 w-[264px] border-r border-emerald-400/20 bg-[#061710]" onMouseDown={(e) => e.stopPropagation()}>
             <button onClick={() => setSidebarOpen(false)} className="absolute right-3 top-5 z-10 rounded-lg p-1.5 text-emerald-100/50 hover:bg-white/10 hover:text-white"><X size={18} /></button>
-            <SidebarContent game={game} navGroups={navGroups} supportedGames={supportedGames} onNavigate={() => setSidebarOpen(false)} />
+            <SidebarContent game={game} navGroups={navGroups} onNavigate={() => setSidebarOpen(false)} />
           </aside>
         </div>
       )}
@@ -193,13 +193,9 @@ export default function Layout() {
                 className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-400/[0.06] text-emerald-300 transition hover:border-emerald-400/50 hover:bg-emerald-400/15">
                 {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
               </button>
-              <label className="hidden items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300 md:flex">
-                <span className="h-1.5 w-1.5 rounded-full" style={{ background: game.accent }} />
-                <select value={gameId} onChange={e => setGameId(e.target.value)}
-                  className="cursor-pointer bg-transparent pr-1 text-[10px] font-bold uppercase tracking-wider text-white outline-none">
-                  {supportedGames.map(g => <option key={g.id} value={g.id} className="bg-[#061710] text-white">{g.shortName}</option>)}
-                </select>
-              </label>
+              <span className="hidden items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300 md:flex">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Generation III · Hoenn
+              </span>
               <button onClick={() => setSearchOpen(true)}
                 className="group flex items-center gap-2 rounded-xl border border-emerald-400/15 bg-emerald-400/[0.04] px-3 py-2 text-xs font-medium text-emerald-100/50 transition hover:border-emerald-400/40 hover:text-white">
                 <Search size={15} />
@@ -218,7 +214,7 @@ export default function Layout() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Logo compact game={game} />
             <p className="max-w-lg text-xs leading-relaxed text-emerald-100/30">
-              Unofficial community wiki · {game.name} ({game.releaseYear}). Not affiliated with Nintendo or Game Freak.
+              Unofficial community wiki · Pokémon Ruby, Sapphire & Emerald (Generation III). Not affiliated with Nintendo or Game Freak.
               Sources: GameFAQs · Serebii.net · Bulbapedia · veekun/PokéAPI.
             </p>
           </div>
