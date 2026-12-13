@@ -2,7 +2,8 @@ import { useMemo } from 'react'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { ArrowLeft, Swords, Shield, Sparkles, Trophy, Egg } from 'lucide-react'
 import { useGame } from '../../context/GameContext'
-import { Panel, Badge, TypeBadge, PokemonSprite, StatBar, SectionTitle, ExternalLinkItem, Callout, ScopeBadge } from '../UI'
+import { Panel, Badge, TypeBadge, PokemonSprite, StatBar, SectionTitle, ExternalLinkItem, Callout, ScopeBadge, AvailabilityBadge } from '../UI'
+import { availabilityFor } from '../../lib/availability'
 
 const pad = n => String(n).padStart(3, '0')
 
@@ -41,9 +42,10 @@ function MoveListPanel({ title, subtitle, rows, icon: Icon, typeColors, numberCo
 }
 
 export default function PokemonDetail() {
-  const { pokemon, moves, typeChart, typeColors, baseUrl, machines: machineLabels } = useGame()
+  const { pokemon, moves, typeChart, typeColors, baseUrl, machines: machineLabels, gameId, allGames, hoennDex } = useGame()
   const { id } = useParams()
   const p = pokemon.find(x => x.id === Number(id))
+  const rsP = allGames.ruby?.pokemon?.find(x => x.id === Number(id))
   const moveById = useMemo(() => Object.fromEntries(moves.map(m => [m.id, m])), [moves])
   const chain = useMemo(() => p ? pokemon.filter(x => x.chain === p.chain) : [], [p, pokemon])
 
@@ -84,6 +86,7 @@ export default function PokemonDetail() {
               {p.legendary && <Badge color="#fbbf24">✦ Legendary</Badge>}
               {p.mythical && <Badge color="#c084fc">✦ Mythical</Badge>}
               <Badge color="#34d399">Gen {p.gen}</Badge>
+              <AvailabilityBadge status={availabilityFor(p, gameId, allGames, hoennDex)} compact />
             </div>
             <h1 className="font-display mt-2 text-4xl font-black text-white sm:text-5xl">{p.name}</h1>
             <p className="mt-1 text-sm text-emerald-100/50">{p.genus} · {p.height} m · {p.weight} kg</p>
@@ -182,11 +185,28 @@ export default function PokemonDetail() {
               </tbody>
             </table>
           </Panel>
+
+          {rsP && (
+            <MoveListPanel title="Level-Up — Ruby & Sapphire" subtitle="Version group 5 learnset" icon={Swords} typeColors={typeColors}
+              numberColumn="Lv" scope="ruby-sapphire"
+              rows={rsP.learnset.map(l => ({ source: String(l.level), m: moveById[l.id] })).filter(x => x.m)} />
+          )}
+
           <MoveListPanel title="TM / HM Compatibility" subtitle="Machine numbers match the in-game items" icon={Trophy} typeColors={typeColors} numberColumn="Machine" scope="emerald"
             rows={p.machines.map(mid => ({ source: machineLabels[mid] || 'TM/HM', m: moveById[mid] })).filter(x => x.m)} />
 
           <MoveListPanel title="Egg Moves" subtitle="Inherited from the father via breeding" icon={Egg} typeColors={typeColors} scope="emerald"
             rows={(p.eggMoves || []).map(mid => ({ source: 'Egg', m: moveById[mid] })).filter(x => x.m)} />
+
+          {rsP && (
+            <>
+              <MoveListPanel title="TM / HM — Ruby & Sapphire" subtitle="Version group 5 machines" icon={Trophy} typeColors={typeColors}
+                numberColumn="Machine" scope="ruby-sapphire"
+                rows={rsP.machines.map(mid => ({ source: machineLabels[mid] || 'TM/HM', m: moveById[mid] })).filter(x => x.m)} />
+              <MoveListPanel title="Egg Moves — Ruby & Sapphire" subtitle="Inherited via breeding" icon={Egg} typeColors={typeColors} scope="ruby-sapphire"
+                rows={(rsP.eggMoves || []).map(mid => ({ source: 'Egg', m: moveById[mid] })).filter(x => x.m)} />
+            </>
+          )}
         </div>
 
         {/* DEFENSIVE CHART */}

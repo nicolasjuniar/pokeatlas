@@ -3,12 +3,12 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   Home, Sparkles, Map, Dna, Zap, Star, Package, MapPin, Trophy, Swords,
   BookOpen, Lightbulb, ListChecks, ExternalLink, Search, Menu, X, Command, CornerDownLeft,
-  CircleDot, Layers3, Dumbbell, Baby, Sun, Moon,
+  CircleDot, Layers3, Dumbbell, Baby, Sun, Moon, Code2, ArrowUp,
 } from 'lucide-react'
 import { useGame } from '../context/GameContext'
 import { useTheme } from '../context/ThemeContext'
 
-const icons = { Home, Sparkles, Map, Dna, Zap, Star, Package, MapPin, Trophy, Swords, BookOpen, Lightbulb, ListChecks, ExternalLink, Dumbbell, Baby }
+const icons = { Home, Sparkles, Map, Dna, Zap, Star, Package, MapPin, Trophy, Swords, BookOpen, Lightbulb, ListChecks, ExternalLink, Dumbbell, Baby, Code2 }
 
 function Logo({ compact = false, game }) {
   return (
@@ -82,7 +82,7 @@ function SidebarContent({ onNavigate, game, navGroups }) {
 function SearchModal({ open, onClose, data }) {
   const [query, setQuery] = useState('')
   const navigate = useNavigate()
-  const { pokemon, moves, abilities, items, navGroups } = data
+  const { pokemon, moves, abilities, navGroups, allGames, pokearth, gameshark } = data
 
   const index = useMemo(() => {
     const list = navGroups.flatMap(g => g.items.filter(i => i.path !== '/').map(item => ({
@@ -91,9 +91,17 @@ function SearchModal({ open, onClose, data }) {
     pokemon.forEach(p => list.push({ title: `#${String(p.id).padStart(3, '0')} ${p.name}`, type: 'Pokémon', path: `/pokedex/${p.id}`, desc: `${p.types.join(' / ')} · BST ${p.bst}`, keywords: `${p.slug} ${p.genus} ${p.abilities.join(' ')}` }))
     moves.forEach(m => list.push({ title: m.name, type: 'Move', path: `/attackdex/${m.id}`, desc: `${m.type} · ${m.category}${m.power ? ` · ${m.power} BP` : ''}`, keywords: m.slug }))
     abilities.forEach(a => list.push({ title: a.name, type: 'Ability', path: `/abilities?q=${encodeURIComponent(a.name)}`, desc: a.description.slice(0, 70), keywords: a.slug }))
-    items.forEach(i => list.push({ title: i.name, type: 'Item', path: `/items?q=${encodeURIComponent(i.name)}`, desc: `${i.pocket} · ${i.description.slice(0, 60)}`, keywords: i.slug }))
+    const items = [...(allGames.emerald?.items || []), ...(allGames.ruby?.items || [])]
+    const seenItems = new Set()
+    items.forEach(i => {
+      if (seenItems.has(i.id)) return
+      seenItems.add(i.id)
+      list.push({ title: i.name, type: 'Item', path: `/items?q=${encodeURIComponent(i.name)}`, desc: `${i.pocket} · ${i.description.slice(0, 60)}`, keywords: i.slug })
+    })
+    pokearth.forEach(loc => list.push({ title: loc.name, type: 'Location', path: `/locations/${loc.slug}`, desc: loc.exits ? Object.entries(loc.exits).map(([k, v]) => `${k}: ${v}`).join(' · ').slice(0, 70) : 'Hoenn area', keywords: loc.description.slice(0, 80) }))
+    gameshark.codeSets.forEach(set => set.codes.forEach(code => list.push({ title: code.name, type: 'GameShark', path: '/gameshark', desc: code.note.slice(0, 70), keywords: `${set.scope} ${code.lines.join(' ')}` })))
     return list
-  }, [pokemon, moves, abilities, items, navGroups])
+  }, [pokemon, moves, abilities, navGroups, allGames, pokearth, gameshark])
 
   useEffect(() => { if (open) setQuery('') }, [open])
 
@@ -113,7 +121,7 @@ function SearchModal({ open, onClose, data }) {
           <Search size={18} className="text-emerald-300" />
           <input autoFocus value={query} onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && results[0]) go(results[0].path); if (e.key === 'Escape') onClose() }}
-            placeholder="Search Pokémon, moves, items, guides, pages..."
+            placeholder="Search Pokémon, moves, items, locations, codes, pages..."
             className="flex-1 bg-transparent text-sm text-white outline-none placeholder:text-emerald-100/30" />
           <kbd className="rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-400">ESC</kbd>
         </div>
@@ -146,9 +154,16 @@ export default function Layout() {
   const { game, pageTitles, navGroups } = data
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+  const [showTop, setShowTop] = useState(false)
   const location = useLocation()
 
   useEffect(() => { setSidebarOpen(false); window.scrollTo({ top: 0, behavior: 'instant' }) }, [location.pathname])
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 600)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   useEffect(() => {
     const onKey = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setSearchOpen(true) }
@@ -220,6 +235,14 @@ export default function Layout() {
           </div>
         </footer>
       </div>
+
+      {showTop && (
+        <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          title="Back to top"
+          className="fixed bottom-5 right-5 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-emerald-400/30 bg-[#0a2018]/90 text-emerald-200 shadow-[0_8px_24px_-8px_rgba(52,211,153,0.7)] backdrop-blur transition hover:border-emerald-400/70 hover:text-white">
+          <ArrowUp size={17} />
+        </button>
+      )}
 
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} data={data} />
     </div>

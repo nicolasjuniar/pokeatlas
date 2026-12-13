@@ -20,6 +20,7 @@ Each supported game currently includes:
 - **Contests, Tips, Glossary** — contest categories/ranks, the Generation III type chart, cloning glitch notes and terminology.
 - **Training & Breeding** — EV/IV rules, natures, vitamins, EV-reducing berries, Egg Groups and inheritance rules.
 - **Pickup & Hidden Items** — reward tables by level/floor and every Itemfinder location in Hoenn.
+- **GameShark & Action Replay** — curated version-labeled code sets for Ruby, Sapphire and Emerald.
 - **Global search** (`⌘K` / `Ctrl+K`) across pages, Pokémon, moves, abilities, items and worlds.
 - **Unified coverage** — one wiki for Ruby, Sapphire and Emerald. There is no game toggle; version-exclusive content is labeled (e.g. “Emerald only”, “Ruby & Sapphire only”) while shared content has no label.
 - **Light & dark themes** — toggle with the sun/moon button in the header. The choice is stored in `localStorage` and applied before first paint.
@@ -42,7 +43,7 @@ Node 20+ is recommended. No API keys or backend are required; everything runs cl
 All data and visual assets used to render the wiki are bundled in the repo:
 
 - Pokédex, moves, abilities, items, locations and guide-derived facts live in local JSON/JS files.
-- All 386 Generation III sprites and all 386 official artwork images are in `public/sprites/pokemon/`.
+- All 386 Generation III sprites (PNG, 1.5 MB) and all 386 official artwork images (WebP q80, 8 MB) are in `public/sprites/pokemon/`.
 - The Outfit and Plus Jakarta Sans fonts are in `public/fonts/`.
 
 No network requests are needed to view the site. External links in the UI are only outbound citations to the original sources. To refresh the sprite/artwork snapshot, run `node scripts/download-assets.mjs` once while online.
@@ -59,7 +60,7 @@ PokéAtlas does not invent game data. It compiles and cross-checks publicly avai
 
 | Source | Used for | Link |
 | --- | --- | --- |
-| **GameFAQs** | Version-specific guide archives used as a **knowledge base**: breeding/EV/IV rules, Pickup reward tables, hidden-item locations, cloning notes. Raw guide text is *not* a wiki section. | [Emerald](https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs) · [Ruby](https://gamefaqs.gamespot.com/gba/471243-pokemon-ruby-version/faqs) · [Sapphire](https://gamefaqs.gamespot.com/gba/563596-pokemon-sapphire-version/faqs) |
+| **GameFAQs** | Version-specific guide archives used as a **knowledge base**: breeding/EV/IV rules, Pickup reward tables, hidden-item locations, cloning notes, GameShark/Action Replay codes. Raw guide text is *not* a wiki section. | [Emerald](https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs) · [Ruby](https://gamefaqs.gamespot.com/gba/471243-pokemon-ruby-version/faqs) · [Sapphire](https://gamefaqs.gamespot.com/gba/563596-pokemon-sapphire-version/faqs) |
 | **Serebii.net** | Hoenn Pokéarth (locations, wild Pokémon, items, trainers, map images), Gym Leader and Elite Four teams, Battle Frontier/Battle Tower, version exclusives, Attackdex-style move data. | [Pokéarth](https://www.serebii.net/pokearth/hoenn/) · [Ruby & Sapphire](https://www.serebii.net/rubysapphire/) · [Emerald](https://serebii.net/emerald/) |
 | **Bulbapedia** | Release dates, paired/upper version classification, story synopses and version differences. | [Ruby & Sapphire](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Ruby_and_Sapphire_Versions) · [Emerald](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Emerald_Version) |
 | **veekun / PokéAPI dataset** | Generation III base data: 386 species, 354 moves, 76 abilities, Hoenn Dex numbers, learnsets, Egg Moves and TM/HM numbers. `version_group_id = 6` for Emerald and `5` for Ruby/Sapphire. | [veekun/pokedex](https://github.com/veekun/pokedex) |

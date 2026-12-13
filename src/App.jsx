@@ -1,5 +1,7 @@
 import { lazy, Suspense } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { useGame } from './context/GameContext'
 import Layout from './components/Layout'
 
 const page = (name) => lazy(() => import(`./components/pages/${name}.jsx`))
@@ -22,6 +24,7 @@ const Breeding = page('Breeding')
 const Pickup = page('Pickup')
 const HiddenItems = page('HiddenItems')
 const VersionExclusives = page('VersionExclusives')
+const GameShark = page('GameShark')
 const Tips = page('Tips')
 const Glossary = page('Glossary')
 const Sources = page('Sources')
@@ -36,6 +39,21 @@ function Loading() {
 }
 
 export default function App() {
+  const { ready, pageTitles } = useGame()
+  const location = useLocation()
+
+  useEffect(() => {
+    const label = pageTitles[location.pathname]
+      || (location.pathname.startsWith('/pokedex/') ? 'Pokédex Entry'
+        : location.pathname.startsWith('/attackdex/') ? 'Attackdex Entry'
+          : location.pathname.startsWith('/locations/') ? 'Hoenn Location' : 'Wiki')
+    document.title = `${label} · PokéAtlas`
+    document.querySelector('meta[name="description"]')?.setAttribute('content',
+      `${label} in the Pokémon Ruby, Sapphire & Emerald wiki. Offline Generation III data, guides and references.`)
+  }, [location.pathname, pageTitles])
+
+  if (!ready) return <Loading />
+
   return (
     <Suspense fallback={<Loading />}>
       <Routes>
@@ -60,6 +78,7 @@ export default function App() {
           <Route path="pickup" element={<Pickup />} />
           <Route path="hidden-items" element={<HiddenItems />} />
           <Route path="exclusives" element={<VersionExclusives />} />
+          <Route path="gameshark" element={<GameShark />} />
           <Route path="tips" element={<Tips />} />
           <Route path="glossary" element={<Glossary />} />
           <Route path="sources" element={<Sources />} />

@@ -143,7 +143,7 @@ export function TypeBadge({ type, size = 'md', className = '' }) {
 
 export function spriteUrl(id, official = false, baseUrl = '/sprites/pokemon/') {
   return official
-    ? `${baseUrl}official/${id}.png`
+    ? `${baseUrl}official/webp/${id}.webp`
     : `${baseUrl}gen3/${id}.png`
 }
 
@@ -157,6 +157,16 @@ export function PokemonSprite({ id, name, official = false, className = '', base
     <img src={src} alt={name} loading="lazy" onError={() => { if (src !== fallback) setSrc(fallback) }}
       className={`${official ? 'object-contain' : 'pixelated object-contain'} ${className}`} />
   )
+}
+
+export function AvailabilityBadge({ status, compact = false }) {
+  const map = {
+    available: { text: 'Obtainable', color: '#34d399' },
+    trade: { text: 'Trade required', color: '#fbbf24' },
+    event: { text: 'Event only', color: '#c084fc' },
+  }
+  const v = map[status] || map.available
+  return <Badge color={v.color} className={compact ? 'text-[9px] px-1.5 py-0' : ''}>{v.text}</Badge>
 }
 
 // Only render a label for version-exclusive content; shared content stays unlabeled.

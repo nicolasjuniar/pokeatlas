@@ -400,6 +400,7 @@ export const navGroups = [
     { path: '/breeding', label: 'Breeding & Egg Groups', icon: 'Baby' },
     { path: '/pickup', label: 'Pickup Rewards', icon: 'Package' },
     { path: '/hidden-items', label: 'Hidden Items', icon: 'MapPin' },
+    { path: '/gameshark', label: 'GameShark Codes', icon: 'Code2' },
   ] },
   { label: 'INFO', items: [
     { path: '/tips', label: 'Tips & Tricks', icon: 'Lightbulb' },

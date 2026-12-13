@@ -14,7 +14,7 @@ function StatBox({ icon: Icon, label, value, color = '#34d399' }) {
 }
 
 export default function AttackdexDetail() {
-  const { moves, pokemon, typeColors, machines: machineLabels } = useGame()
+  const { moves, pokemon, typeColors, machines: machineLabels, allGames } = useGame()
   const { id } = useParams()
   const m = moves.find(x => x.id === Number(id))
 
@@ -25,6 +25,15 @@ export default function AttackdexDetail() {
       machine: pokemon.filter(p => p.machines.includes(m.id)).sort((a, b) => a.id - b.id),
     }
   }, [m, pokemon])
+
+  const learnersRS = useMemo(() => {
+    if (!m || !allGames.ruby?.pokemon) return { level: [], machine: [] }
+    const list = allGames.ruby.pokemon
+    return {
+      level: list.filter(p => p.learnset.some(l => l.id === m.id)).map(p => ({ p, level: p.learnset.find(l => l.id === m.id).level })).sort((a, b) => a.level - b.level || a.p.id - b.p.id),
+      machine: list.filter(p => p.machines.includes(m.id)).sort((a, b) => a.id - b.id),
+    }
+  }, [m, allGames])
 
   if (!m) return <Navigate to="/attackdex" replace />
 
@@ -107,6 +116,19 @@ export default function AttackdexDetail() {
               </table>
             ) : <p className="p-5 text-xs text-emerald-100/35">No Pokémon learns this move by level-up in this version.</p>}
           </Panel>
+
+          {learnersRS.level.length > 0 && (
+            <Panel className="mt-4 p-5">
+              <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-200/70"><Sparkles size={14} /> Level-up — Ruby & Sapphire ({learnersRS.level.length}) <ScopeBadge scope="ruby-sapphire" /></div>
+              <div className="flex flex-wrap gap-1.5">
+                {learnersRS.level.map(({ p, level }) => (
+                  <Link key={p.id} to={`/pokedex/${p.id}`} className="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/15 bg-black/20 px-2 py-1 text-[11px] text-emerald-100/70 transition hover:border-emerald-400/40 hover:text-white">
+                    {p.name} <span className="text-emerald-300/70">Lv {level}</span>
+                  </Link>
+                ))}
+              </div>
+            </Panel>
+          )}
 
           {learners.machine.length > 0 && (
             <Panel className="mt-4 p-5">

@@ -2,12 +2,13 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Dna, SlidersHorizontal, ArrowUpDown, Sparkles } from 'lucide-react'
 import { useGame } from '../../context/GameContext'
-import { PageHeader, Panel, SearchInput, FilterChips, TypeBadge, PokemonSprite, Pagination, EmptyState, Badge } from '../UI'
+import { PageHeader, Panel, SearchInput, FilterChips, TypeBadge, PokemonSprite, Pagination, EmptyState, Badge, AvailabilityBadge } from '../UI'
+import { availabilityFor } from '../../lib/availability'
 
 const PAGE_SIZE = 24
 
 export default function Pokedex() {
-  const { pokemon, hoennDex, typeColors, baseUrl } = useGame()
+  const { pokemon, hoennDex, typeColors, baseUrl, gameId, allGames } = useGame()
   const [params] = useSearchParams()
   const [query, setQuery] = useState(params.get('q') || '')
   const [type, setType] = useState('All')
@@ -86,7 +87,10 @@ export default function Pokedex() {
               <div className="relative mt-1.5 flex flex-wrap justify-center gap-1">
                 {p.types.map(t => <TypeBadge key={t} type={t} size="sm" />)}
               </div>
-              <div className="relative mt-2 text-[10px] font-semibold text-emerald-100/35">BST {p.bst} · Gen {p.gen}</div>
+              <div className="relative mt-2 flex flex-wrap items-center justify-center gap-1">
+                <span className="text-[10px] font-semibold text-emerald-100/35">BST {p.bst} · Gen {p.gen}</span>
+                <AvailabilityBadge status={availabilityFor(p, gameId, allGames, hoennDex)} compact />
+              </div>
             </Link>
           ))}
         </div>

@@ -1,31 +1,47 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { games, defaultGameId, supportedGames } from '../data/games/registry'
 import { data as emeraldData } from '../data/games/emerald'
-import { data as rubyData } from '../data/games/ruby'
-import { data as sapphireData } from '../data/games/sapphire'
-import pokearth from '../data/games/gen3/pokearth.json'
-
-// Add future games here; the rest of the wiki reads everything from this context.
-const gameData = { emerald: emeraldData, ruby: rubyData, sapphire: sapphireData }
 
 const GameContext = createContext(null)
 
+const emptyGameshark = { disclaimer: '', sources: {}, codeSets: [] }
+
 export function GameProvider({ children }) {
-  const [gameId, setGameId] = useState(() => {
-    try {
-      const saved = localStorage.getItem('pokeatlas.game')
-      return games[saved] ? saved : defaultGameId
-    } catch {
-      return defaultGameId
-    }
-  })
+  // Ruby/Sapphire datasets, Pokéarth and GameShark codes are loaded in a separate chunk.
+  const [extra, setExtra] = useState(null)
 
   useEffect(() => {
-    try { localStorage.setItem('pokeatlas.game', gameId) } catch { /* storage disabled */ }
-  }, [gameId])
+    let alive = true
+    Promise.all([
+      import('../data/games/ruby'),
+      import('../data/games/sapphire'),
+      import('../data/games/gen3/pokearth.json'),
+      import('../data/games/gen3/gameshark'),
+    ]).then(([ruby, sapphire, pokearth, gameshark]) => {
+      if (!alive) return
+      setExtra({
+        ruby: ruby.default,
+        sapphire: sapphire.default,
+        pokearth: pokearth.default,
+        gameshark,
+        allGames: { emerald: emeraldData, ruby: ruby.default, sapphire: sapphire.default },
+      })
+    })
+    return () => { alive = false }
+  }, [])
 
-  const game = games[gameId] || games[defaultGameId]
-  const value = { game, gameId, setGameId, supportedGames, allGames: gameData, pokearth, ...gameData[game.id] }
+  const game = games[defaultGameId]
+  const value = {
+    game,
+    gameId: defaultGameId,
+    setGameId: () => {},
+    supportedGames,
+    ready: Boolean(extra),
+    allGames: extra?.allGames || { emerald: emeraldData },
+    pokearth: extra?.pokearth || [],
+    gameshark: extra?.gameshark || emptyGameshark,
+    ...emeraldData,
+  }
 
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>
 }
