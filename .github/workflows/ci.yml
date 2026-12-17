@@ -22,3 +22,4 @@ jobs:
           test "$(find public/sprites/pokemon/gen3 -name '*.png' | wc -l)" -eq 386
           test "$(find public/sprites/pokemon/official/webp -name '*.webp' | wc -l)" -eq 386
           test "$(find public/pokearth/maps -type f | wc -l)" -ge 80
+          test "$(find public/pokearth/maps-kanto -type f | wc -l)" -ge 70

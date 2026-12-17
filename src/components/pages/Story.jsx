@@ -29,6 +29,18 @@ export default function Story() {
         </ul>
       </Panel>
 
+      <Panel className="mt-4 p-5">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-sm font-bold text-white">Kanto remakes</span>
+          <ScopeBadge scope="firered-leafgreen" />
+        </div>
+        <ul className="mt-3 space-y-2 text-xs leading-relaxed text-emerald-100/60">
+          <li>▸ FireRed and LeafGreen revisit Kanto with Bulbasaur, Charmander or Squirtle and Professor Oak.</li>
+          <li>▸ Team Rocket — not Aqua/Magma — is the villain, led by Giovanni; the Champion is your rival Green/Blue.</li>
+          <li>▸ The Sevii Islands replace the Battle Frontier as post-game, with the Ruby/Sapphire mission and Mewtwo in Cerulean Cave.</li>
+        </ul>
+      </Panel>
+
       <div className="mt-8">
         <SectionTitle title="12 Story Chapters" subtitle="Click a chapter to expand details and tips" icon={Map} />
         <div className="relative space-y-3 pl-0 sm:pl-8">

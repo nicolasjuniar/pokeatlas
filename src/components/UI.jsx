@@ -177,6 +177,9 @@ export function ScopeBadge({ scope, className = '' }) {
     ruby: { text: 'Ruby only', color: '#f87171' },
     sapphire: { text: 'Sapphire only', color: '#60a5fa' },
     'ruby-sapphire': { text: 'Ruby & Sapphire only', color: '#fbbf24' },
+    'firered-leafgreen': { text: 'FireRed & LeafGreen only', color: '#fb923c' },
+    firered: { text: 'FireRed only', color: '#f87171' },
+    leafgreen: { text: 'LeafGreen only', color: '#4ade80' },
   }
   const item = labels[scope] || { text: scope, color: '#a78bfa' }
   return <Badge color={item.color} className={className}>{item.text}</Badge>

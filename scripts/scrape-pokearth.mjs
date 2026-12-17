@@ -32,6 +32,8 @@ console.log(`found ${paths.length} Gen III Hoenn pages`)
 function parseGame(text, cls = '') {
   const t = clean(text)
   if (/ruby/i.test(t) && /sapphire/i.test(t)) return 'ruby-sapphire'
+  if (/firered/i.test(t) || /firered/i.test(cls)) return 'firered'
+  if (/leafgreen/i.test(t) || /leafgreen/i.test(cls)) return 'leafgreen'
   if (/emerald/i.test(t) || /emerald/i.test(cls)) return 'emerald'
   if (/ruby/i.test(t) || /ruby/i.test(cls)) return 'ruby'
   if (/sapphire/i.test(t) || /sapphire/i.test(cls)) return 'sapphire'

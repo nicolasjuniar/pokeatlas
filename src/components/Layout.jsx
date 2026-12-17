@@ -82,7 +82,7 @@ function SidebarContent({ onNavigate, game, navGroups }) {
 function SearchModal({ open, onClose, data }) {
   const [query, setQuery] = useState('')
   const navigate = useNavigate()
-  const { pokemon, moves, abilities, navGroups, allGames, pokearth, gameshark } = data
+  const { pokemon, moves, abilities, navGroups, allGames, pokearth, pokearthKanto, gameshark } = data
 
   const index = useMemo(() => {
     const list = navGroups.flatMap(g => g.items.filter(i => i.path !== '/').map(item => ({
@@ -91,17 +91,21 @@ function SearchModal({ open, onClose, data }) {
     pokemon.forEach(p => list.push({ title: `#${String(p.id).padStart(3, '0')} ${p.name}`, type: 'Pokémon', path: `/pokedex/${p.id}`, desc: `${p.types.join(' / ')} · BST ${p.bst}`, keywords: `${p.slug} ${p.genus} ${p.abilities.join(' ')}` }))
     moves.forEach(m => list.push({ title: m.name, type: 'Move', path: `/attackdex/${m.id}`, desc: `${m.type} · ${m.category}${m.power ? ` · ${m.power} BP` : ''}`, keywords: m.slug }))
     abilities.forEach(a => list.push({ title: a.name, type: 'Ability', path: `/abilities?q=${encodeURIComponent(a.name)}`, desc: a.description.slice(0, 70), keywords: a.slug }))
-    const items = [...(allGames.emerald?.items || []), ...(allGames.ruby?.items || [])]
+    const items = [
+      ...(allGames.emerald?.items || []),
+      ...(allGames.ruby?.items || []),
+      ...(allGames.firered?.items || []),
+    ]
     const seenItems = new Set()
     items.forEach(i => {
       if (seenItems.has(i.id)) return
       seenItems.add(i.id)
       list.push({ title: i.name, type: 'Item', path: `/items?q=${encodeURIComponent(i.name)}`, desc: `${i.pocket} · ${i.description.slice(0, 60)}`, keywords: i.slug })
     })
-    pokearth.forEach(loc => list.push({ title: loc.name, type: 'Location', path: `/locations/${loc.slug}`, desc: loc.exits ? Object.entries(loc.exits).map(([k, v]) => `${k}: ${v}`).join(' · ').slice(0, 70) : 'Hoenn area', keywords: loc.description.slice(0, 80) }))
+    ;[...pokearth, ...pokearthKanto.map(l => ({ ...l, slug: `kanto-${l.slug}` }))].forEach(loc => list.push({ title: loc.name, type: 'Location', path: `/locations/${loc.slug}`, desc: loc.exits ? Object.entries(loc.exits).map(([k, v]) => `${k}: ${v}`).join(' · ').slice(0, 70) : 'Hoenn / Kanto area', keywords: loc.description.slice(0, 80) }))
     gameshark.codeSets.forEach(set => set.codes.forEach(code => list.push({ title: code.name, type: 'GameShark', path: '/gameshark', desc: code.note.slice(0, 70), keywords: `${set.scope} ${code.lines.join(' ')}` })))
     return list
-  }, [pokemon, moves, abilities, navGroups, allGames, pokearth, gameshark])
+  }, [pokemon, moves, abilities, navGroups, allGames, pokearth, pokearthKanto, gameshark])
 
   useEffect(() => { if (open) setQuery('') }, [open])
 

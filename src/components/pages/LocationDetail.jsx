@@ -6,8 +6,8 @@ import { PageHeader, SectionTitle, Panel, Badge, TypeBadge, LocationMap, ScopeBa
 
 export default function LocationDetail() {
   const { slug } = useParams()
-  const { pokearth, pokemon } = useGame()
-  const loc = pokearth.find(l => l.slug === slug)
+  const { pokearth, pokearthKanto, pokemon } = useGame()
+  const loc = [...pokearth, ...pokearthKanto.map(l => ({ ...l, slug: `kanto-${l.slug}` }))].find(l => l.slug === slug)
   const nameToId = useMemo(() => Object.fromEntries(pokemon.map(p => [p.name.toLowerCase(), p.id])), [pokemon])
 
   if (!loc) return <Navigate to="/locations" replace />
@@ -23,6 +23,15 @@ export default function LocationDetail() {
     else {
       if (ruby.length) groups.push({ scope: 'ruby', encounters: ruby })
       if (sapphire.length) groups.push({ scope: 'sapphire', encounters: sapphire })
+    }
+  }
+  const firered = loc.encounters.filter(e => e.game === 'firered')
+  const leafgreen = loc.encounters.filter(e => e.game === 'leafgreen')
+  if (firered.length || leafgreen.length) {
+    if (sig(firered) === sig(leafgreen)) groups.push({ scope: 'firered-leafgreen', encounters: firered })
+    else {
+      if (firered.length) groups.push({ scope: 'firered', encounters: firered })
+      if (leafgreen.length) groups.push({ scope: 'leafgreen', encounters: leafgreen })
     }
   }
   const trainers = loc.trainerDetails || []

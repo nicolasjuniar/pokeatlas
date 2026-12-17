@@ -39,6 +39,32 @@ export const games = {
     accentAlt: '#38bdf8',
     status: 'supported',
   },
+  firered: {
+    id: 'firered',
+    name: 'Pokémon FireRed Version',
+    shortName: 'FireRed',
+    generation: 3,
+    region: 'Kanto',
+    platform: 'Game Boy Advance',
+    releaseYear: 2004,
+    boxArtId: 6,
+    accent: '#f87171',
+    accentAlt: '#fb923c',
+    status: 'supported',
+  },
+  leafgreen: {
+    id: 'leafgreen',
+    name: 'Pokémon LeafGreen Version',
+    shortName: 'LeafGreen',
+    generation: 3,
+    region: 'Kanto',
+    platform: 'Game Boy Advance',
+    releaseYear: 2004,
+    boxArtId: 3,
+    accent: '#4ade80',
+    accentAlt: '#a3e635',
+    status: 'supported',
+  },
 }
 
 export const defaultGameId = 'emerald'

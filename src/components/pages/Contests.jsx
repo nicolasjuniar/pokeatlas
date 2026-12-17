@@ -1,6 +1,6 @@
 import { Sparkles, Award, Flower2, RotateCcw, ExternalLink } from 'lucide-react'
 import { useGame } from '../../context/GameContext'
-import { PageHeader, Panel, SectionTitle, Badge, Callout, ExternalLinkItem } from '../UI'
+import { PageHeader, Panel, SectionTitle, Badge, Callout, ExternalLinkItem, ScopeBadge } from '../UI'
 
 export default function Contests() {
   const { contestCategories, contestRanks } = useGame()
@@ -58,6 +58,11 @@ export default function Contests() {
           </Panel>
         </div>
       </div>
+
+      <Panel className="mt-8 flex flex-wrap items-center gap-3 border-amber-400/20 bg-amber-400/[0.05] p-5">
+        <ScopeBadge scope="firered-leafgreen" />
+        <p className="flex-1 text-xs leading-relaxed text-emerald-100/60">Pokémon Contests do not exist in FireRed and LeafGreen. The Sevii Islands instead host the Joyful Game Corner minigames, not contest judging.</p>
+      </Panel>
 
       <div className="mt-8 flex flex-wrap gap-4 text-xs font-semibold">
         <ExternalLinkItem href="https://serebii.net/emerald/contests.shtml">Serebii: Pokémon Contests <ExternalLink size={12} className="inline" /></ExternalLinkItem>

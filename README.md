@@ -1,6 +1,6 @@
 # PokéAtlas
 
-An open-source Pokémon game wiki built with **React**, **Vite** and **Tailwind CSS**. It currently supports three Generation III titles: **Pokémon Ruby, Pokémon Sapphire and Pokémon Emerald**. The architecture is game-agnostic so more games can be added later. All interface text is in English.
+An open-source Pokémon game wiki built with **React**, **Vite** and **Tailwind CSS**. It now covers **all five core Generation III titles**: Pokémon Ruby, Sapphire, Emerald, FireRed and LeafGreen. Both Hoenn and Kanto are documented, with version-exclusive content labeled. All interface text is in English.
 
 PokéAtlas is an unofficial fan project. It is not affiliated with, endorsed by, or connected to Nintendo, Game Freak, The Pokémon Company, GameFAQs, Fandom, Serebii.net or Bulbapedia.
 
@@ -13,7 +13,7 @@ Each supported game currently includes:
 - **National Pokédex** — all 386 obtainable species with Generation III types, base stats, abilities, Egg Groups, evolution chains, level-up moves, TM/HM compatibility and Egg Moves.
 - **Attackdex** — all 354 Generation III moves with effects, target, flags, contest data, and version-specific learners (modeled after Serebii's Attackdex).
 - **Abilities & Items** — 76 Generation III abilities and version-specific item lists (309 in Emerald, 281 in Ruby/Sapphire).
-- **Hoenn atlas** — 99 Pokéarth locations, each with its own detail page: exits, local map image (with offline fallback), version-specific wild Pokémon (species/rate/level), items, and complete trainer rosters with levels, moves and held items.
+- **Hoenn & Kanto atlas** — 189 Pokéarth locations (99 Hoenn + 90 Kanto), each with its own detail page: exits, local map image (with offline fallback), version-specific wild Pokémon (species/rate/level), items, and complete trainer rosters.
 - **Gyms & Elite Four** — version-specific rosters, movesets and held items (including Wallace vs. Juan and Steven vs. Wallace as Champion).
 - **Battle Frontier** — seven facilities and Frontier Brains in Emerald; the Battle Tower only in Ruby/Sapphire.
 - **Version Exclusives** — species unique to Ruby or Sapphire, with the partner version required to complete the Pokédex.
@@ -22,7 +22,7 @@ Each supported game currently includes:
 - **Pickup & Hidden Items** — reward tables by level/floor and every Itemfinder location in Hoenn.
 - **GameShark & Action Replay** — curated version-labeled code sets for Ruby, Sapphire and Emerald.
 - **Global search** (`⌘K` / `Ctrl+K`) across pages, Pokémon, moves, abilities, items and worlds.
-- **Unified coverage** — one wiki for Ruby, Sapphire and Emerald. There is no game toggle; version-exclusive content is labeled (e.g. “Emerald only”, “Ruby & Sapphire only”) while shared content has no label.
+- **Unified coverage** — one wiki for all five Generation III games. There is no game toggle; version-exclusive content is labeled (e.g. “Emerald only”, “FireRed & LeafGreen only”) while shared content has no label.
 - **Light & dark themes** — toggle with the sun/moon button in the header. The choice is stored in `localStorage` and applied before first paint.
 
 ---
@@ -60,9 +60,9 @@ PokéAtlas does not invent game data. It compiles and cross-checks publicly avai
 
 | Source | Used for | Link |
 | --- | --- | --- |
-| **GameFAQs** | Version-specific guide archives used as a **knowledge base**: breeding/EV/IV rules, Pickup reward tables, hidden-item locations, cloning notes, GameShark/Action Replay codes. Raw guide text is *not* a wiki section. | [Emerald](https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs) · [Ruby](https://gamefaqs.gamespot.com/gba/471243-pokemon-ruby-version/faqs) · [Sapphire](https://gamefaqs.gamespot.com/gba/563596-pokemon-sapphire-version/faqs) |
-| **Serebii.net** | Hoenn Pokéarth (locations, wild Pokémon, items, trainers, map images), Gym Leader and Elite Four teams, Battle Frontier/Battle Tower, version exclusives, Attackdex-style move data. | [Pokéarth](https://www.serebii.net/pokearth/hoenn/) · [Ruby & Sapphire](https://www.serebii.net/rubysapphire/) · [Emerald](https://serebii.net/emerald/) |
-| **Bulbapedia** | Release dates, paired/upper version classification, story synopses and version differences. | [Ruby & Sapphire](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Ruby_and_Sapphire_Versions) · [Emerald](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Emerald_Version) |
+| **GameFAQs** | Version-specific guide archives used as a **knowledge base**: breeding/EV/IV rules, Pickup reward tables, hidden-item locations, cloning notes, GameShark/Action Replay codes. Raw guide text is *not* a wiki section. | [Emerald](https://gamefaqs.gamespot.com/gba/921905-pokemon-emerald-version/faqs) · [Ruby](https://gamefaqs.gamespot.com/gba/471243-pokemon-ruby-version/faqs) · [Sapphire](https://gamefaqs.gamespot.com/gba/563596-pokemon-sapphire-version/faqs) · [FireRed/LeafGreen](https://gamefaqs.gamespot.com/gba/918915-pokemon-fireredleafgreen-version/faqs) |
+| **Serebii.net** | Hoenn & Kanto Pokéarth (locations, wild Pokémon, items, trainers, map images), Gym Leader and Elite Four teams, Battle Frontier/Battle Tower, version exclusives, Attackdex-style move data. | [Hoenn Pokéarth](https://www.serebii.net/pokearth/hoenn/) · [Kanto Pokéarth](https://www.serebii.net/pokearth/kanto/) · [Ruby & Sapphire](https://www.serebii.net/rubysapphire/) · [Emerald](https://serebii.net/emerald/) · [FireRed & LeafGreen](https://www.serebii.net/fireredleafgreen/) |
+| **Bulbapedia** | Release dates, remake/upper version classification, story synopses and version differences. | [Ruby & Sapphire](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Ruby_and_Sapphire_Versions) · [Emerald](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Emerald_Version) · [FireRed & LeafGreen](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_FireRed_and_LeafGreen_Versions) |
 | **veekun / PokéAPI dataset** | Generation III base data: 386 species, 354 moves, 76 abilities, Hoenn Dex numbers, learnsets, Egg Moves and TM/HM numbers. `version_group_id = 6` for Emerald and `5` for Ruby/Sapphire. | [veekun/pokedex](https://github.com/veekun/pokedex) |
 | **PokeAPI sprites** | Generation III sprites (64×64) and official artwork used for illustration. | [PokeAPI/sprites](https://github.com/PokeAPI/sprites) |
 
@@ -98,9 +98,16 @@ src/
         rsData.js                # Ruby/Sapphire gyms, Elite Four, Battle Tower
         learnsets-rs.json        # version group 5 learnsets + Egg Moves
         items-rs.json            # items described in Ruby/Sapphire
-        pokearth.json            # 99 locations: exits, encounters, items, trainers
+        pokearth.json            # 99 Hoenn locations
+        pokearth-kanto.json      # 90 Kanto / Sevii locations
+        learnsets-frlg.json      # version group 7 learnsets + Egg Moves
+        items-frlg.json          # items described in FireRed/LeafGreen
+        kantoDex.json            # Kanto Dex species IDs 001–151
+        frlgData.js              # Kanto gyms, Elite Four, story, exclusives
       ruby/index.js              # Ruby dataset
       sapphire/index.js          # Sapphire dataset
+      firered/index.js           # FireRed dataset
+      leafgreen/index.js         # LeafGreen dataset
   components/
     Layout.jsx                   # sidebar, header, global search
     UI.jsx                       # shared UI primitives
@@ -108,6 +115,7 @@ src/
 scripts/
   download-assets.mjs            # refreshes local sprites/artwork while online
   scrape-pokearth.mjs            # refreshes the Hoenn Pokéarth dataset while online
+  scrape-pokearth-kanto.mjs      # refreshes the Kanto Pokéarth dataset while online
   local-save-server.mjs          # optional helper used while archiving guide text
 public/
   fonts/                         # bundled Outfit + Plus Jakarta Sans woff2

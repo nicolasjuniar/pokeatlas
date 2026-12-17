@@ -1,5 +1,6 @@
 import { Sparkles, CalendarDays, Gamepad2, Building2, Globe2, Users, Layers3 } from 'lucide-react'
 import { useGame } from '../../context/GameContext'
+import { frlgChanges } from '../../data/games/gen3/frlgData'
 import { PageHeader, SectionTitle, Panel, Badge, Callout, ExternalLinkItem, PokemonSprite, ScopeBadge } from '../UI'
 
 const emeraldChanges = [
@@ -83,6 +84,18 @@ export default function Overview() {
                 {emeraldChanges.map(([t, d]) => (
                   <div key={t} className="flex gap-4 p-4">
                     <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
+                    <div><div className="text-sm font-bold text-white">{t}</div><p className="mt-1 text-xs leading-relaxed text-emerald-100/50">{d}</p></div>
+                  </div>
+                ))}
+              </Panel>
+            </div>
+            <div>
+              <SectionTitle title="What FireRed & LeafGreen Added" icon={Sparkles} subtitle="The Kanto remakes"
+                right={<ScopeBadge scope="firered-leafgreen" />} />
+              <Panel className="divide-y divide-emerald-400/10">
+                {frlgChanges.map(([t, d]) => (
+                  <div key={t} className="flex gap-4 p-4">
+                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-orange-400" />
                     <div><div className="text-sm font-bold text-white">{t}</div><p className="mt-1 text-xs leading-relaxed text-emerald-100/50">{d}</p></div>
                   </div>
                 ))}

@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest'
 import emerald from '../src/data/games/emerald/index.js'
 import ruby from '../src/data/games/ruby/index.js'
 import sapphire from '../src/data/games/sapphire/index.js'
+import firered from '../src/data/games/firered/index.js'
+import leafgreen from '../src/data/games/leafgreen/index.js'
 import pokearth from '../src/data/games/gen3/pokearth.json'
+import pokearthKanto from '../src/data/games/gen3/pokearth-kanto.json'
 import * as gameshark from '../src/data/games/gen3/gameshark.js'
 import { availabilityFor } from '../src/lib/availability.js'
 
@@ -27,6 +30,17 @@ describe('Generation III datasets', () => {
     expect(emerald.eliteFour[4].name).toBe('Wallace')
   })
 
+  it('keeps FireRed/LeafGreen Kanto data', () => {
+    expect(firered.kantoDex.size).toBe(151)
+    expect(leafgreen.kantoDex.size).toBe(151)
+    expect(firered.starters.map(p => p.id)).toEqual([1, 4, 7])
+    expect(firered.gymLeaders[0].name).toBe('Brock')
+    expect(firered.eliteFour[4].name).toBe('Green / Blue')
+    expect(firered.pokemon[0].learnset.length).toBeGreaterThan(0)
+    expect(leafgreen.versionExclusives).toContain(27)
+    expect(pokearthKanto.length).toBe(90)
+  })
+
   it('keeps version exclusives disjoint', () => {
     const r = new Set(ruby.versionExclusives)
     const s = new Set(sapphire.versionExclusives)
@@ -36,11 +50,14 @@ describe('Generation III datasets', () => {
   })
 
   it('derives availability correctly', () => {
-    const allGames = { emerald, ruby, sapphire }
+    const allGames = { emerald, ruby, sapphire, firered, leafgreen }
     expect(availabilityFor(emerald.pokemon[0], 'emerald', allGames, emerald.hoennDex)).toBe('trade')
     expect(availabilityFor(emerald.pokemon.find(p => p.id === 382), 'emerald', allGames, emerald.hoennDex)).toBe('available')
     expect(availabilityFor(emerald.pokemon.find(p => p.id === 386), 'emerald', allGames, emerald.hoennDex)).toBe('event')
     expect(availabilityFor(emerald.pokemon.find(p => p.id === 273), 'sapphire', allGames, emerald.hoennDex)).toBe('trade')
+    expect(availabilityFor(emerald.pokemon.find(p => p.id === 4), 'firered', allGames, emerald.hoennDex)).toBe('available')
+    expect(availabilityFor(emerald.pokemon.find(p => p.id === 27), 'firered', allGames, emerald.hoennDex)).toBe('trade')
+    expect(availabilityFor(emerald.pokemon.find(p => p.id === 382), 'firered', allGames, emerald.hoennDex)).toBe('trade')
   })
 
   it('keeps the Pokéarth and GameShark archives complete', () => {

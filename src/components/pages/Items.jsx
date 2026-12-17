@@ -16,12 +16,15 @@ export default function Items() {
   useEffect(() => setPage(1), [query, pocket])
 
   const allItems = useMemo(() => {
-    const rs = allGames.ruby.items
+    const rs = allGames.ruby.items || []
+    const frlg = allGames.firered?.items || []
     const rsIds = new Set(rs.map(i => i.id))
     const emIds = new Set(items.map(i => i.id))
+    const seenExtra = new Set([...emIds, ...rsIds])
     return [
       ...items.map(i => ({ ...i, scope: rsIds.has(i.id) ? 'all' : 'emerald' })),
       ...rs.filter(i => !emIds.has(i.id)).map(i => ({ ...i, scope: 'ruby-sapphire' })),
+      ...frlg.filter(i => !seenExtra.has(i.id)).map(i => ({ ...i, scope: 'firered-leafgreen' })),
     ].sort((a, b) => a.id - b.id)
   }, [items, allGames])
 

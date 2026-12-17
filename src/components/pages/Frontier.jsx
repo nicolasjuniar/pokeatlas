@@ -117,6 +117,15 @@ export default function Frontier() {
         </Panel>
       </div>
 
+      <div className="mt-10">
+        <SectionTitle title="FireRed & LeafGreen" subtitle="No Battle Frontier in these versions" icon={Swords}
+          right={<ScopeBadge scope="firered-leafgreen" />} />
+        <Panel className="p-6 text-xs leading-relaxed text-emerald-100/60">
+          {allGames.firered?.frontierNote}
+          {' '}Instead, the post-game focuses on the Sevii Islands, the Ruby/Sapphire mission, Cerulean Cave and Elite Four rematches.
+        </Panel>
+      </div>
+
       <div className="mt-8 flex flex-wrap gap-4 text-xs font-semibold">
         <ExternalLinkItem href={frontier[0].url}>Serebii: Emerald Battle Frontier <ExternalLink size={12} className="inline" /></ExternalLinkItem>
         <ExternalLinkItem href={rsFrontier[0].url}>Serebii: Ruby & Sapphire Battle Tower <ExternalLink size={12} className="inline" /></ExternalLinkItem>

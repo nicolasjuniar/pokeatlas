@@ -46,6 +46,7 @@ export default function PokemonDetail() {
   const { id } = useParams()
   const p = pokemon.find(x => x.id === Number(id))
   const rsP = allGames.ruby?.pokemon?.find(x => x.id === Number(id))
+  const frP = allGames.firered?.pokemon?.find(x => x.id === Number(id))
   const moveById = useMemo(() => Object.fromEntries(moves.map(m => [m.id, m])), [moves])
   const chain = useMemo(() => p ? pokemon.filter(x => x.chain === p.chain) : [], [p, pokemon])
 
@@ -134,6 +135,18 @@ export default function PokemonDetail() {
         </div>
       </Panel>
 
+      <Panel className="p-5">
+        <div className="text-xs font-bold uppercase tracking-wider text-emerald-200/70">Availability by game</div>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+          {Object.entries(allGames).map(([gid, g]) => (
+            <div key={gid} className="rounded-xl border border-emerald-400/10 bg-black/20 p-3">
+              <div className="text-[11px] font-bold text-white">{g.gameInfo.title.replace('Pokémon ', '').replace(' Version', '')}</div>
+              <div className="mt-1"><AvailabilityBadge status={availabilityFor(p, gid, allGames, hoennDex)} compact /></div>
+            </div>
+          ))}
+        </div>
+      </Panel>
+
       {/* EVOLUTION */}
       {chain.length > 1 && (
         <div>
@@ -205,6 +218,19 @@ export default function PokemonDetail() {
                 rows={rsP.machines.map(mid => ({ source: machineLabels[mid] || 'TM/HM', m: moveById[mid] })).filter(x => x.m)} />
               <MoveListPanel title="Egg Moves — Ruby & Sapphire" subtitle="Inherited via breeding" icon={Egg} typeColors={typeColors} scope="ruby-sapphire"
                 rows={(rsP.eggMoves || []).map(mid => ({ source: 'Egg', m: moveById[mid] })).filter(x => x.m)} />
+            </>
+          )}
+
+          {frP && (
+            <>
+              <MoveListPanel title="Level-Up — FireRed & LeafGreen" subtitle="Version group 7 learnset" icon={Swords} typeColors={typeColors}
+                numberColumn="Lv" scope="firered-leafgreen"
+                rows={frP.learnset.map(l => ({ source: String(l.level), m: moveById[l.id] })).filter(x => x.m)} />
+              <MoveListPanel title="TM / HM — FireRed & LeafGreen" subtitle="Version group 7 machines" icon={Trophy} typeColors={typeColors}
+                numberColumn="Machine" scope="firered-leafgreen"
+                rows={frP.machines.map(mid => ({ source: machineLabels[mid] || 'TM/HM', m: moveById[mid] })).filter(x => x.m)} />
+              <MoveListPanel title="Egg Moves — FireRed & LeafGreen" subtitle="Inherited via breeding" icon={Egg} typeColors={typeColors} scope="firered-leafgreen"
+                rows={(frP.eggMoves || []).map(mid => ({ source: 'Egg', m: moveById[mid] })).filter(x => x.m)} />
             </>
           )}
         </div>

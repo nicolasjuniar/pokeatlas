@@ -8,6 +8,8 @@ export default function VersionExclusives() {
   const sets = [
     { scope: 'ruby', ids: allGames.ruby.versionExclusives },
     { scope: 'sapphire', ids: allGames.sapphire.versionExclusives },
+    { scope: 'firered', ids: allGames.firered?.versionExclusives || [] },
+    { scope: 'leafgreen', ids: allGames.leafgreen?.versionExclusives || [] },
   ]
 
   return (
@@ -24,7 +26,7 @@ export default function VersionExclusives() {
         const list = pokemon.filter(p => set.ids.includes(p.id))
         return (
           <div key={set.scope}>
-            <SectionTitle title={`Exclusive to ${set.scope === 'ruby' ? 'Ruby' : 'Sapphire'}`} subtitle={`${list.length} Pokémon`} icon={Layers3}
+            <SectionTitle title={`Exclusive to ${set.scope === 'ruby' ? 'Ruby' : set.scope === 'sapphire' ? 'Sapphire' : set.scope === 'firered' ? 'FireRed' : 'LeafGreen'}`} subtitle={`${list.length} Pokémon`} icon={Layers3}
               right={<ScopeBadge scope={set.scope} />} />
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {list.map(p => (

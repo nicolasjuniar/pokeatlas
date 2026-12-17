@@ -118,6 +118,31 @@ export default function Gyms() {
         </Panel>
       </div>
 
+      <div className="mt-10">
+        <SectionTitle title="FireRed & LeafGreen — Kanto Gyms" subtitle="The classic eight Gym Leaders, remade with Generation III teams" icon={Trophy}
+          right={<ScopeBadge scope="firered-leafgreen" />} />
+        <Panel className="overflow-hidden">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-emerald-400/[0.06] text-[10px] uppercase tracking-wider text-emerald-100/40">
+              <tr><th className="px-4 py-3">Gym</th><th className="px-4 py-3">Leader</th><th className="px-4 py-3">Type</th><th className="px-4 py-3">Team levels</th></tr>
+            </thead>
+            <tbody className="divide-y divide-emerald-400/10">
+              {allGames.firered?.gymLeaders.map(g => (
+                <tr key={g.no} className="hover:bg-emerald-400/[0.05]">
+                  <td className="px-4 py-2 text-emerald-100/50">#{g.no}</td>
+                  <td className="px-4 py-2 font-semibold text-white">{g.name} <span className="text-emerald-100/40">· {g.city}</span></td>
+                  <td className="px-4 py-2"><TypeBadge type={g.type} size="sm" /></td>
+                  <td className="px-4 py-2 text-emerald-100/60">{g.team.map(p => `Lv ${p.level}`).join(', ')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="border-t border-emerald-400/10 px-4 py-3 text-xs text-emerald-100/60">
+            Champion: <strong className="text-white">Green / Blue</strong> — your rival, with one of three starter-based teams.
+          </div>
+        </Panel>
+      </div>
+
       <div className="mt-8 flex flex-wrap gap-4 text-xs font-semibold">
         <ExternalLinkItem href="https://serebii.net/emerald/gym.shtml">Serebii: Emerald Gyms <ExternalLink size={12} className="inline" /></ExternalLinkItem>
         <ExternalLinkItem href="https://www.serebii.net/rubysapphire/gyms.shtml">Serebii: Ruby & Sapphire Gyms <ExternalLink size={12} className="inline" /></ExternalLinkItem>

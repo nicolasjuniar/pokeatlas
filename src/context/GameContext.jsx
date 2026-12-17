@@ -15,16 +15,28 @@ export function GameProvider({ children }) {
     Promise.all([
       import('../data/games/ruby'),
       import('../data/games/sapphire'),
+      import('../data/games/firered'),
+      import('../data/games/leafgreen'),
       import('../data/games/gen3/pokearth.json'),
+      import('../data/games/gen3/pokearth-kanto.json'),
       import('../data/games/gen3/gameshark'),
-    ]).then(([ruby, sapphire, pokearth, gameshark]) => {
+    ]).then(([ruby, sapphire, firered, leafgreen, pokearth, pokearthKanto, gameshark]) => {
       if (!alive) return
       setExtra({
         ruby: ruby.default,
         sapphire: sapphire.default,
+        firered: firered.default,
+        leafgreen: leafgreen.default,
         pokearth: pokearth.default,
+        pokearthKanto: pokearthKanto.default,
         gameshark,
-        allGames: { emerald: emeraldData, ruby: ruby.default, sapphire: sapphire.default },
+        allGames: {
+          emerald: emeraldData,
+          ruby: ruby.default,
+          sapphire: sapphire.default,
+          firered: firered.default,
+          leafgreen: leafgreen.default,
+        },
       })
     })
     return () => { alive = false }
@@ -39,6 +51,7 @@ export function GameProvider({ children }) {
     ready: Boolean(extra),
     allGames: extra?.allGames || { emerald: emeraldData },
     pokearth: extra?.pokearth || [],
+    pokearthKanto: extra?.pokearthKanto || [],
     gameshark: extra?.gameshark || emptyGameshark,
     ...emeraldData,
   }
