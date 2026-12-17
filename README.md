@@ -23,6 +23,7 @@ Each supported game currently includes:
 - **GameShark & Action Replay** — curated version-labeled code sets for Ruby, Sapphire and Emerald.
 - **Global search** (`⌘K` / `Ctrl+K`) across pages, Pokémon, moves, abilities, items and worlds.
 - **Unified coverage** — one wiki for all five Generation III games. There is no game toggle; version-exclusive content is labeled (e.g. “Emerald only”, “FireRed & LeafGreen only”) while shared content has no label.
+- **Compact walkthrough reader** — three storylines (Emerald / Ruby & Sapphire / FireRed & LeafGreen) with one chapter visible at a time, step-by-step instructions, rewards and boss notes.
 - **Light & dark themes** — toggle with the sun/moon button in the header. The choice is stored in `localStorage` and applied before first paint.
 
 ---
