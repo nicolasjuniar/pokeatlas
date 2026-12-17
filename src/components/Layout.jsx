@@ -22,7 +22,7 @@ function Logo({ compact = false, game }) {
           <div className="font-display text-[17px] font-extrabold tracking-wide text-white">
             POKÉ<span className="gradient-text">ATLAS</span>
           </div>
-          <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-100/40">Generation {game.generation} · Hoenn</div>
+          <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-100/40">Generation {game.generation} · Hoenn & Kanto</div>
         </div>
       )}
     </div>
@@ -37,9 +37,9 @@ function SidebarContent({ onNavigate, game, navGroups }) {
         <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-100/35">Coverage</div>
         <div className="mt-1 flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
-          <span className="text-sm font-bold text-white">Ruby · Sapphire · Emerald</span>
+          <span className="text-sm font-bold text-white">All 5 Gen III games</span>
         </div>
-        <div className="mt-1 text-[10px] text-emerald-100/35">Generation {game.generation} · Hoenn</div>
+        <div className="mt-1 text-[10px] text-emerald-100/35">Generation {game.generation} · Hoenn & Kanto</div>
       </div>
       <nav className="flex-1 space-y-6 overflow-y-auto px-3 pb-6">
         {navGroups.map((group) => (
@@ -213,7 +213,7 @@ export default function Layout() {
                 {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
               </button>
               <span className="hidden items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300 md:flex">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Generation III · Hoenn
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Generation III · Hoenn & Kanto
               </span>
               <button onClick={() => setSearchOpen(true)}
                 className="group flex items-center gap-2 rounded-xl border border-emerald-400/15 bg-emerald-400/[0.04] px-3 py-2 text-xs font-medium text-emerald-100/50 transition hover:border-emerald-400/40 hover:text-white">
@@ -233,7 +233,7 @@ export default function Layout() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Logo compact game={game} />
             <p className="max-w-lg text-xs leading-relaxed text-emerald-100/30">
-              Unofficial community wiki · Pokémon Ruby, Sapphire & Emerald (Generation III). Not affiliated with Nintendo or Game Freak.
+              Unofficial community wiki · Pokémon Ruby, Sapphire, Emerald, FireRed & LeafGreen (Generation III). Not affiliated with Nintendo or Game Freak.
               Sources: GameFAQs · Serebii.net · Bulbapedia · veekun/PokéAPI.
             </p>
           </div>
